@@ -61,13 +61,13 @@ needs `pip install fonttools brotli`.
 | `public/_headers` | Cache and security headers |
 | `public/robots.txt` | Crawling |
 | `public/assets/i18n/*.js` | Interface text in 16 languages, one file each; `en.js` is the reference |
-| `public/assets/js/site.js` | Shared behaviour: language, theme, the loading screen, tabs, rails, questions, the platform chooser |
-| `public/assets/js/home.js` | Only the personal page |
+| `public/assets/js/site.js` | Shared behaviour: language, theme, the world behind the page, the loading screen, the bar, tabs, rails, questions, the platform chooser, the privacy window, the cat |
+| `public/assets/js/home.js` | Only the personal page: the first name, the AI Translate demo, my languages, the clock |
 | `public/assets/js/translate.js` | Only translate.zolatau.com: its examples |
 | `public/assets/css/site.css` | **Generated** from `src/css/` |
 | `public/assets/css/fonts.css` | **Generated** by `src/fonts.py` |
 | `public/assets/fonts/` | The web fonts and `LICENSES.txt`. Generated |
-| `public/assets/img/` | Photo, the 茂住 seal, icons, link-preview images |
+| `public/assets/img/` | Photo, the 茂住 seal, icons, link-preview images; `world/` holds the dunes and the footer view, by day and by night, at two widths |
 | `src/css/` | The real stylesheet sources, in four files by number |
 | `src/fonts.py` | Copies and subsets the fonts, writes `fonts.css` |
 | `docs/DESIGN.md` | The agreed design direction: tokens, motion rules, components. Read it before changing how anything looks |
@@ -83,6 +83,9 @@ English text sits **directly in the HTML**, so a page still reads with
 JavaScript switched off, and **also** in `public/assets/i18n/en.js`, which is
 what the language switcher uses. Changing an English phrase means changing it
 in both places. The other fifteen files are translated from `en.js`.
+
+The privacy window is in every page that has a footer (the four pages, not the
+404), so its English text changes in all four and in `en.js`.
 
 The chosen language and the light or dark theme are remembered across both
 domains. The default language comes from the browser; anything outside the

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Translate for Telegram</title>
 <meta name="description" content="Install AI Translate for Telegram: a userscript that brings AI translation into Telegram Web in a desktop browser. Free and open source.">
-<meta name="theme-color" content="#14110F">
+<meta name="theme-color" content="#0B0814">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Translate">
 <meta property="og:url" content="https://zolatau.com/telegram/">
@@ -19,7 +19,9 @@
 <link rel="icon" href="../assets/img/favicon-translate.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-translate-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon-translate.png">
+<style>html{background:#0B0814}html[data-theme="light"]{background:#ECEBF8}html.loading{background:#27222F}</style>
 <link rel="preload" href="../assets/fonts/dela-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>
@@ -27,13 +29,16 @@
 function g(k){var m=document.cookie.match(new RegExp("(?:^|; )zl-"+k+"=([^;]*)"));if(m)return decodeURIComponent(m[1]);try{return localStorage.getItem("zl-"+k)}catch(e){return null}}
 var q=new URLSearchParams(location.search),qt=q.get("theme"),ql=q.get("lang"),t=g("theme"),l=g("lang");if(qt==="light"||qt==="dark"){t=qt;try{localStorage.setItem("zl-theme",qt)}catch(e){}}if(L.indexOf(ql)>=0){l=ql;try{localStorage.setItem("zl-lang",ql)}catch(e){}}if(qt||ql){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}d.setAttribute("data-theme",t==="light"?"light":"dark");
 if(L.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language||"en"];for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split("-")[0];if(L.indexOf(b)>=0){l=b;break}}}
-d.lang=l;d.dir=l==="ar"?"rtl":"ltr";d.className+=" js"+(l!=="en"?" i18n-wait":"");
-setTimeout(function(){d.classList.remove("i18n-wait")},2500);
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#F4EFE6":"#14110F";})();
+d.lang=l;d.dir=l==="ar"?"rtl":"ltr";
+var s=/(?:^|; )zl-seen=/.test(document.cookie);try{s=s||!!sessionStorage.getItem("zl-seen")}catch(e){}var w=!s&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+d.className+=" js no-anim"+(l!=="en"?" i18n-wait":"")+(w?" loading":"");
+setTimeout(function(){d.classList.remove("i18n-wait")},2500);if(w)setTimeout(function(){d.classList.remove("loading")},6000);
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#ECEBF8":"#0B0814";})();
 </script>
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body data-page="telegram" class="plat plat--telegram">
+
+<body data-page="telegram">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -55,37 +60,24 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2.2"/><path d="M9 20.5h6M12 16.5v4"/><path d="m7.8 10.3 7.4-3-1.6 7-2-2.2-1.6 1.2.2-2.3Z" stroke-width="1.4"/></g></symbol>
 </svg>
 <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
-<div class="atmos" aria-hidden="true"><div class="atmos__cols"></div></div>
-<div class="loader" aria-hidden="true">
-    <div class="loader__half loader__half--top"></div>
-    <div class="loader__half loader__half--bottom"></div>
-    <div class="loader__stage">
-      <p class="loader__word" data-loader-word>&nbsp;</p>
-      <div class="loader__track">
-        <div class="loader__fill"></div>
-        <div class="loader__cat">
-        <svg class="cat-walk" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
-          <g class="body">
-            <path class="wtail" d="M36 38 C 24 38 17 28 21 16 C 22 12 26 11 27 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-            <line class="leg l1" x1="44" y1="46" x2="43" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-            <line class="leg l3" x1="72" y1="46" x2="73" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-            <path d="M34 40 C 34 30 44 28 58 28 C 70 28 80 28 84 34 C 88 42 84 50 74 51 C 64 52 48 52 41 50 C 36 48 34 45 34 40 Z" fill="currentColor"/>
-            <line class="leg l2" x1="47" y1="47" x2="47" y2="63" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-            <line class="leg l4" x1="75" y1="47" x2="76" y2="63" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-            <path d="M80 20 L 81 6 Q 81 3 84 5 L 92 13 Z M95 13 L 103 5 Q 106 3 106 7 L 106 21 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M84 12 L 85 8 L 89 12 Z M100 11 L 104 7 L 104 12 Z" fill="#F29BAE" opacity=".8"/>
-            <circle cx="93" cy="26" r="15" fill="currentColor"/>
-            <ellipse class="eye" cx="99" cy="24" rx="3" ry="3.6"/><ellipse class="pupil" cx="99.8" cy="24" rx="1.1" ry="2.9"/>
-            <path d="M106.6 29.6 l2.6 .1 -1.3 2z" fill="#F29BAE"/>
-          </g>
-        </svg>
-        </div>
-      </div>
-      <div class="loader__meta mono"><span>zolatau.com</span><span class="loader__count" data-loader-count>000</span></div>
-    </div>
-  </div>
+<div class="world" aria-hidden="true">
+  <div class="sky"><i class="d"></i><i class="n"></i></div>
+  <canvas class="stars"></canvas>
+  <div class="glowband"></div>
+  <button class="orb orb-sun" type="button" tabindex="-1" data-orb="sun"></button>
+  <button class="orb orb-moon" type="button" tabindex="-1" data-orb="moon"></button>
+  <div class="dune" data-layer="far"><img class="d" alt="" data-src="far-day"><img class="n" alt="" data-src="far-night"></div>
+  <div class="dune" data-layer="mid"><img class="d" alt="" data-src="mid-day"><img class="n" alt="" data-src="mid-night"></div>
+  <div class="dune" data-layer="near"><img class="d" alt="" data-src="near-day"><img class="n" alt="" data-src="near-night"></div>
+</div>
+<div class="ld" aria-hidden="true">
+  <div class="ld__row"><span class="stamp"><b class="is-2">電報</b></span><p class="ld__word">AI Translate</p></div>
+  <p class="ld__foot mono">zolatau.com/telegram</p>
+</div>
 
 <header class="nav">
   <nav class="nav__pill glass" aria-label="Main" data-i18n-attr="aria-label:nav.label">
@@ -97,16 +89,16 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
       <a data-link="discord" href="https://zolatau.com/discord/"><span>Discord</span></a>
     </div>
     <span class="nav__sep" style="--d:.1s"></span>
-    <a class="nav__btn nav__home" data-link="home" href="https://zolatau.com/" aria-label="Ivan Zolatau" style="--d:.12s"><span class="app-mark"><svg aria-hidden="true"><use href="#i-z"/></svg></span></a>
-    <button class="nav__btn" type="button" data-theme-toggle aria-label="Switch to light theme" style="--d:.15s">
+    <a class="nav__btn nav__home pb" data-link="home" href="https://zolatau.com/" aria-label="Ivan Zolatau" style="--d:.12s"><span class="app-mark"><svg aria-hidden="true"><use href="#i-z"/></svg></span></a>
+    <button class="nav__btn pb" type="button" data-theme-toggle aria-label="Switch to light theme" style="--d:.15s">
       <span class="theme-ico"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span>
     </button>
     <div class="lang" style="--d:.2s">
-      <button class="nav__btn nav__lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button class="nav__btn nav__lang pb" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" data-i18n-attr="aria-label:lang.label">
         <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-lang-code>EN</span>
       </button>
     </div>
-    <button class="nav__btn nav__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" style="--d:.25s"><span class="menu-ico"></span></button>
+    <button class="nav__btn nav__menu-btn pb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" style="--d:.25s"><span class="menu-ico"></span></button>
   </nav>
   <ul class="lang__menu" id="lang-menu" role="listbox" aria-label="Language" data-i18n-attr="aria-label:lang.label" hidden></ul>
 </header>
@@ -128,7 +120,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
 </div>
 
 <main id="main">
-  <section class="phero" id="top" aria-labelledby="p-title">
+  <section class="phero" id="top" aria-labelledby="p-title" data-seal="電報">
     <p class="phero__kanji" aria-hidden="true">電報</p>
     <div class="wrap phero__grid">
       <div class="phero__copy">
@@ -156,10 +148,9 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
     </div>
   </section>
 
-  <section class="section pinst" id="install" aria-labelledby="i-title">
+  <section class="section pinst" id="install" aria-labelledby="i-title" data-seal="導入">
     <div class="wrap">
       <div class="section__head">
-        <p class="vlabel" aria-hidden="true"><b>導入</b><i>dōnyū</i></p>
         <div>
           <h2 class="section__title rv" id="i-title" data-i18n="tr.iTitle">Install</h2>
         </div>
@@ -184,10 +175,9 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
       </div>
   </section>
 
-  <section class="section pafter" id="after" aria-labelledby="after-title">
+  <section class="section pafter" id="after" aria-labelledby="after-title" data-seal="更新">
     <div class="wrap">
       <div class="section__head">
-        <p class="vlabel" aria-hidden="true"><b>更新</b><i>kōshin</i></p>
         <div>
           <h2 class="section__title rv" id="after-title" data-i18n="plat.after">Good to know</h2>
         </div>
@@ -220,72 +210,139 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
     </div>
   </section>
 </main>
-<footer class="footer">
-  <div class="band">
-    <p class="band__run" aria-hidden="true"><span>ZOLATAU</span><span>ИВАН</span><span>イヴァン</span><span>IVAN</span><span>이반</span><span>ZOLATAU</span><span>ИВАН</span><span>イヴァン</span><span>IVAN</span><span>이반</span></p>
+
+<footer class="foot" id="contact" data-seal="連絡" aria-labelledby="foot-title">
+  <div class="view" aria-hidden="true"><img class="d" alt="" data-src="bird-day"><img class="n" alt="" data-src="bird-night"></div>
+  <div class="wrap foot__grid">
+    <div class="foot__main">
+      <h2 class="foot__title" id="foot-title" data-i18n="foot.title">Feedback</h2>
+      <p class="foot__lead" data-i18n="home.contactLead">In any language</p>
+      <ul class="foot__links">
+        <li><a class="flink pb reveal" href="https://discord.gg/HKRc9FfK43" target="_blank" rel="noopener"><span class="flink__in"><span class="foot__ico"><svg aria-hidden="true"><use href="#i-discord"/></svg></span><span data-i18n="foot.server">Discord server</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></span></a></li>
+        <li><a class="flink pb reveal" href="https://t.me/mozumidesu" target="_blank" rel="noopener"><span class="flink__in"><span class="foot__ico"><svg aria-hidden="true"><use href="#i-telegram"/></svg></span><span>Telegram</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></span></a></li>
+      </ul>
+    </div>
+    <div class="foot__side">
+      <nav class="foot__col" aria-labelledby="f-proj">
+        <h3 id="f-proj" data-i18n="foot.projects">Projects</h3>
+        <a class="pb" data-link="translate" href="https://translate.zolatau.com/">AI Translate<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        <a class="pb" href="https://github.com/mozumidesu/ai-translate" target="_blank" rel="noopener"><span data-i18n="tr.hSource">Source code</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        <button class="pb" type="button" data-privacy aria-haspopup="dialog" aria-controls="privacy"><span data-i18n="foot.privacy">Privacy</span></button>
+      </nav>
+      <div class="foot__col">
+        <h3 data-i18n="foot.site">Site</h3>
+        <a class="pb" data-link="home" href="https://zolatau.com/">Ivan Zolatau</a>
+        <button class="pb" type="button" data-theme-toggle><span class="theme-ico"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span><span data-i18n="foot.theme">Theme</span></button>
+        <button class="pb" type="button" data-lang-open aria-haspopup="listbox"><span data-i18n="lang.label">Language</span> <span class="mono" data-lang-code>EN</span></button>
+        <a class="pb" href="#top"><span data-i18n="common.top">Back to top</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="foot__mark">
+    <p class="mega" aria-hidden="true">ZOLATAU</p>
     <button class="cat" type="button" aria-label="Cat" data-i18n-attr="aria-label:cat.label">
       <span class="cat__say" aria-live="polite">meow</span>
-      <svg class="cat-walk" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
-        <g class="body">
-          <path class="wtail" d="M36 38 C 24 38 17 28 21 16 C 22 12 26 11 27 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-          <line class="leg l1" x1="44" y1="46" x2="43" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-          <line class="leg l3" x1="72" y1="46" x2="73" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-          <path d="M34 40 C 34 30 44 28 58 28 C 70 28 80 28 84 34 C 88 42 84 50 74 51 C 64 52 48 52 41 50 C 36 48 34 45 34 40 Z" fill="currentColor"/>
-          <line class="leg l2" x1="47" y1="47" x2="47" y2="63" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-          <line class="leg l4" x1="75" y1="47" x2="76" y2="63" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-          <path d="M80 20 L 81 6 Q 81 3 84 5 L 92 13 Z M95 13 L 103 5 Q 106 3 106 7 L 106 21 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M84 12 L 85 8 L 89 12 Z M100 11 L 104 7 L 104 12 Z" fill="#F29BAE" opacity=".8"/>
-          <circle cx="93" cy="26" r="15" fill="currentColor"/>
-          <ellipse class="eye" cx="99" cy="24" rx="3" ry="3.6"/><ellipse class="pupil" cx="99.8" cy="24" rx="1.1" ry="2.9"/>
-          <path d="M106.6 29.6 l2.6 .1 -1.3 2z" fill="#F29BAE"/>
+      <svg class="cat-sit" viewBox="0 0 140 150" aria-hidden="true" focusable="false">
+        <g class="tail-wrap"><path class="tail" d="M100 140 C 126 144 138 126 130 110 C 126 101 131 92 138 95" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></g>
+        <path d="M36 147 C 26 147 22 132 27 115 C 32 98 42 86 50 80 L 90 80 C 98 86 108 98 113 115 C 118 132 114 147 104 147 Z" fill="currentColor"/>
+        <ellipse cx="57" cy="146" rx="10" ry="5.5" fill="currentColor"/><ellipse cx="83" cy="146" rx="10" ry="5.5" fill="currentColor"/>
+        <path d="M42 54 L 38 20 Q 38 16 42 18 L 64 36 Z M98 54 L 102 20 Q 102 16 98 18 L 76 36 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path class="pink" d="M44 44 L 42 27 L 55 37 Z M96 44 L 98 27 L 85 37 Z" opacity=".75"/>
+        <ellipse cx="70" cy="62" rx="31" ry="26" fill="currentColor"/>
+        <g class="eyes">
+          <clipPath id="cat-eyes"><ellipse cx="58" cy="61" rx="5.6" ry="6.4"/><ellipse cx="82" cy="61" rx="5.6" ry="6.4"/></clipPath>
+          <ellipse class="eye" cx="58" cy="61" rx="5.6" ry="6.4"/><ellipse class="eye" cx="82" cy="61" rx="5.6" ry="6.4"/>
+          <g clip-path="url(#cat-eyes)"><g class="pupils"><ellipse class="pupil" cx="58" cy="61.4" rx="3.1" ry="4.1"/><ellipse class="pupil" cx="82" cy="61.4" rx="3.1" ry="4.1"/></g><circle class="glint" cx="56.5" cy="58.8" r="1.1"/><circle class="glint" cx="80.5" cy="58.8" r="1.1"/></g>
         </g>
+        <path class="pink" d="M67 70 L 73 70 L 70 73.5 Z"/>
+        <path class="mouth" d="M64 76 Q 67 79 70 76 Q 73 79 76 76" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="whiskers" d="M48 70 L 34 68 M48 74 L 35 77 M92 70 L 106 68 M92 74 L 105 77" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
       </svg>
     </button>
   </div>
-  <div class="wrap">
-    <div class="footer__cols">
-      <div>
-        <p class="footer__lead" data-i18n="home.contactTitle">Write to me</p>
-        <p data-i18n="home.contactLead">In any language</p>
-      </div>
-      <nav class="footer__col" aria-labelledby="f-contact">
-        <h2 id="f-contact" data-i18n="nav.contact">Contact</h2>
-        <ul>
-          <li><a class="pb" href="https://discord.com/users/1418804885066874880" target="_blank" rel="noopener">Discord<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
-          <li><a class="pb" href="https://t.me/mozumidesu" target="_blank" rel="noopener">Telegram<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
-          <li><a class="pb" href="https://github.com/mozumidesu" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col footer__col--proj" aria-labelledby="f-proj">
-        <h2 id="f-proj" data-i18n="foot.projects">Projects</h2>
-        <ul>
-          <li><button class="proj pb" type="button" data-pick aria-haspopup="dialog" aria-expanded="false" aria-controls="pick"><span class="app-mark" aria-hidden="true"><svg><use href="#i-translate"/></svg></span><span><b>AI Translate</b><small data-i18n="foot.projNote">Discord and Telegram</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
-          <li><a class="pb" href="https://github.com/mozumidesu/ai-translate" target="_blank" rel="noopener"><span data-i18n="tr.hSource">Source code</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
-        </ul>
-      </nav>
-      <div class="footer__col">
-        <h2 data-i18n="foot.site">Site</h2>
-        <ul>
-          <li><a class="pb" data-link="home" href="https://zolatau.com/">Ivan Zolatau</a></li>
-          <li><button class="pb" type="button" data-theme-toggle><span class="theme-ico"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span><span data-i18n="foot.theme">Theme</span></button></li>
-          <li><button class="pb" type="button" data-lang-open aria-haspopup="listbox"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="lang.label">Language</span><span data-lang-code>EN</span></button></li>
-          <li><a class="pb" href="#top"><span data-i18n="common.top">Back to top</span></a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__base"><span>© 2026 Ivan Zolatau</span><span class="stamp" aria-hidden="true"><b class="is-2">茂住</b></span></div>
-  </div>
+  <div class="wrap foot__base"><span>© 2026 Ivan Zolatau</span><span class="stamp" aria-hidden="true"><b class="is-2">茂住</b></span></div>
 </footer>
 
-<dialog class="pick" id="pick" aria-labelledby="pick-title">
-  <div class="pick__box">
-    <p class="pick__kicker">AI Translate</p>
-    <h2 id="pick-title" data-i18n="pick.title">Where do you chat?</h2>
-    <ul class="pick__list">
-      <li><a class="pick__opt pb" data-link="discord" href="https://zolatau.com/discord/"><span class="pick__ico"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg></span><span><b>Discord</b><small data-i18n="pick.discord">The app on Windows, macOS and Linux, or in a browser</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="pick__opt pb" data-link="telegram" href="https://zolatau.com/telegram/"><span class="pick__ico"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg></span><span><b>Telegram</b><small data-i18n="pick.telegram">Telegram Web in a desktop browser</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    </ul>
-    <button class="pick__close pb" type="button" data-pick-close aria-label="Close" data-i18n-attr="aria-label:common.close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+<dialog class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy__box">
+    <button class="privacy__close pb" type="button" data-privacy-close aria-label="Close" data-i18n-attr="aria-label:common.close" autofocus><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <p class="kick">AI Translate</p>
+    <h2 id="privacy-title" data-i18n="foot.privacy">Privacy</h2>
+    <p class="privacy__date" data-i18n="priv.date">Updated 5 December 2026</p>
+    <p class="privacy__lead" data-i18n="priv.lead">Here is a detailed account of what AI Translate does with your messages and data: what is stored on your device, what is sent where when you translate, and what of it can reach me. It covers both versions of the plugin, for Discord and for Telegram.</p>
+    <div class="privacy__doc">
+      <h3 data-i18n="priv.h1">How the plugin works</h3>
+      <p data-i18n="priv.p1">AI Translate has no server of its own for translations to pass through. The plugin works on your side: in the Discord app or in your browser. When a message needs translating, it sends the request itself to the AI provider you chose in the settings, using your own API key. So your messages, translations and key never pass through me, and I do not see them.</p>
+
+      <h3 data-i18n="priv.h2">What is stored on your device</h3>
+      <p data-i18n="priv.p2">The plugin's settings, API keys, the list of chats with auto-translation and «Translation exceptions» are stored only on your side. In the Discord app they are kept with the rest of Vencord's settings on your computer, and in a browser in the storage of the discord.com site. AI Translate for Telegram keeps all of this in the storage of your userscript manager.</p>
+      <p data-i18n="priv.p3">The same place holds the last 50 AI Learn corrections, if you turned that feature on, and «Logs»: the last 200 events, which help to work out what went wrong. The key is never written to the logs, and anything that looks like a key is hidden in them. The logs are not sent anywhere: only you see them, and they can reach someone else only if you copy or save them yourself.</p>
+      <p data-i18n="priv.p4">In Discord the key is stored the same way as Vencord's other settings, so other code running in the same Discord window, such as other plugins, can read it. Install only plugins you trust. If the key may have fallen into the wrong hands, you can revoke it in your provider's dashboard at any time and create a new one.</p>
+
+      <h3 data-i18n="priv.h3">What goes to the AI provider</h3>
+      <p data-i18n="priv.p5">The plugin sends a request only when there is something to translate: you send a message in a chat with auto-translation on, ask it to translate or explain someone else's message, or use AI Learn. The request contains:</p>
+      <ul>
+        <li data-i18n="priv.li1">the text of the message to translate or correct;</li>
+        <li data-i18n="priv.li2">instructions for the model: which language to translate into and how to keep the way you write;</li>
+        <li data-i18n="priv.li3">words from «Translation exceptions» and the names of people in the conversation, so that the model leaves them as they are;</li>
+        <li data-i18n="priv.li4">for someone else's message, the author's name as the chat shows it;</li>
+        <li data-i18n="priv.li5">«My grammatical gender», if you set it, so that words about you agree correctly in languages with grammatical gender;</li>
+        <li data-i18n="priv.li6">if «Use recent messages as context» is on, a few recent messages from the same chat with their authors' names: no more than three for your message and four for someone else's, only from the last 30 minutes, with links in them replaced by the note (link). The longer the message being translated, the fewer of them go along, and none are added to a message longer than 200 characters unless you ask to explain it.</li>
+      </ul>
+      <p data-i18n="priv.p6">In Discord, «Use recent messages as context» is on by default, and in Telegram it is off, because it sends other people's messages along with yours. You can turn it on or off in the plugin's settings at any time.</p>
+      <p data-i18n="priv.p7">The request goes from your device straight to the provider's address together with your key. In the Discord app it is sent by Discord's background process over the plugin's own connection, without Discord's cookies, and in a browser it is sent by the userscript manager. Like any server, the provider sees the IP address the request came from.</p>
+
+      <h3 data-i18n="priv.h4">What providers do with requests</h3>
+      <p data-i18n="priv.p8">From there the provider handles the request, and its own rules apply: its privacy policy and terms of use. You get the key from the provider yourself, and it is the provider that decides how long requests are kept and whether they may be used to improve models. Each provider has its own rules, and free and paid plans often differ.</p>
+      <p data-i18n="priv.p9">Below is a short summary of what the providers' documents say as of 5 December 2026. Providers change their rules, so the current version on their sites always applies.</p>
+      <dl class="privacy__provs">
+        <div>
+          <dt>Groq</dt>
+          <dd><p data-i18n="priv.groq">Does not keep requests by default. Logs with the text of requests may be kept for up to 30 days when a failure needs to be looked into or suspected abuse checked. This can be turned off under Data Controls, where you can also turn on zero data retention. Data is stored in the USA.</p>
+          <p class="privacy__links"><a href="https://groq.com/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lPolicy">Privacy policy</a><a href="https://groq.com/terms-of-use" target="_blank" rel="noopener" data-i18n="priv.lTerms">Terms of use</a><a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener" data-i18n="priv.lData">Your data</a></p></dd>
+        </div>
+        <div>
+          <dt>Google Gemini</dt>
+          <dd><p data-i18n="priv.gemini">On the free tier, Google uses the text you send and the responses to improve its products and machine learning technologies, and people who review quality may read them; before that the data is disconnected from your account and key. Google itself asks you not to send personal or confidential information on the free tier. On the paid tier, that is, in a Google Cloud project with billing turned on, requests are not used to improve products and are kept for a limited time to detect policy violations. Some countries have separate rules, described in Google's terms.</p>
+          <p class="privacy__links"><a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener" data-i18n="priv.lGemTerms">Gemini API terms</a><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-i18n="priv.lGooglePolicy">Google Privacy Policy</a></p></dd>
+        </div>
+        <div>
+          <dt>Z.ai GLM</dt>
+          <dd><p data-i18n="priv.glm">Z.ai promises API users not to use their data to develop its services without explicit consent. Under its data processing terms for the API, Z.ai does not store the text sent and received but processes it in real time. Data is processed mainly in Singapore.</p>
+          <p class="privacy__links"><a href="https://docs.z.ai/legal-agreement/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lZaiPolicy">Privacy policy and API terms</a><a href="https://docs.z.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener" data-i18n="priv.lTerms">Terms of use</a></p></dd>
+        </div>
+        <div>
+          <dt>Anthropic Claude</dt>
+          <dd><p data-i18n="priv.claude">Does not train models on API requests and deletes them automatically within 30 days. Only what Anthropic's systems flag as a usage policy violation, and what the law requires, is kept longer.</p>
+          <p class="privacy__links"><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener" data-i18n="priv.lPolicy">Privacy policy</a><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener" data-i18n="priv.lCommercial">Commercial terms</a><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener" data-i18n="priv.lRetention">How long data is kept</a></p></dd>
+        </div>
+        <div>
+          <dt data-i18n="priv.otherName">Other provider</dt>
+          <dd><p data-i18n="priv.other">Requests go to the address you entered yourself, and that service's rules apply to them. For example, OpenAI does not use API data for training unless you opted in, and keeps abuse monitoring logs for up to 30 days. OpenRouter does not store requests itself unless you turned that on in its settings, but it passes them to the provider of the chosen model, and some of those may use data for training, so choose models from providers that do not.</p>
+          <p class="privacy__links"><a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lOaPolicy">OpenAI: privacy policy</a><a href="https://openai.com/policies/business-terms" target="_blank" rel="noopener" data-i18n="priv.lOaTerms">OpenAI: terms</a><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener" data-i18n="priv.lOaData">OpenAI: your data</a></p>
+          <p class="privacy__links"><a href="https://openrouter.ai/privacy" target="_blank" rel="noopener" data-i18n="priv.lOrPolicy">OpenRouter: privacy policy</a><a href="https://openrouter.ai/terms" target="_blank" rel="noopener" data-i18n="priv.lOrTerms">OpenRouter: terms</a></p></dd>
+        </div>
+      </dl>
+      <p data-i18n="priv.p10">If privacy matters to you, choose a paid plan or a provider that does not keep requests or learn from them. Do not translate through AI anything you would not trust to an outside service: passwords, card details, documents. And if you turn off «Use recent messages as context», neighbouring messages from the chat stop going to the provider along with the one being translated.</p>
+
+      <h3 data-i18n="priv.h5">The plugin does not learn from your messages</h3>
+      <p data-i18n="priv.p11">AI Translate itself does not train any models and does not collect your messages, translations or replies. AI Learn corrections also stay only with you: the plugin keeps the last 50 of them so you can look through them, and the «Clear» button in «Corrections» erases them.</p>
+
+      <h3 data-i18n="priv.h6">What can reach me</h3>
+      <p data-i18n="priv.p12">Only what you send yourself. The plugin's settings have a «Support and feedback» form. If you use it, I receive the subject and text of your message, your email address if you entered one, attached screenshots, the plugin's interface language and your Discord or Telegram name with its ID, so that I can reply. The Telegram version also sends the name of the web version, A or K, and the plugin's build number. The message passes through a small relay server and reaches me as a message in Discord. I use these messages only to reply and to fix bugs.</p>
+
+      <h3 data-i18n="priv.h7">Checking for updates</h3>
+      <p data-i18n="priv.p13">To offer new versions, AI Translate for Discord fetches a small file with the name of the latest build from builds.zolatau.com every two days, and downloads new versions from there as well. The copy in a browser is updated by the userscript manager from the same address, and AI Translate for Telegram updates from GitHub. These requests contain nothing about you, your chats or your key: the server sees only what any website sees, such as your IP address.</p>
+
+      <h3 data-i18n="priv.h8">How to remove everything</h3>
+      <p data-i18n="priv.p14">Auto-translation is turned on for each chat separately and turned off the same way. You can delete or replace the key in the settings and switch providers at any time. If you uninstall the plugin, its settings, key included, may stay in the storage of Vencord or the userscript manager, so erase the key in the settings before uninstalling, and to be completely sure, revoke it in your provider's dashboard.</p>
+
+      <h3 data-i18n="priv.h9">Open source</h3>
+      <p data-i18n-html="priv.p15">All of AI Translate's code is open, and anyone can check what it sends and where: <a href="https://github.com/mozumidesu/ai-translate" target="_blank" rel="noopener">AI Translate for Discord</a> and <a href="https://github.com/mozumidesu/ai-translate-telegram" target="_blank" rel="noopener">AI Translate for Telegram</a> on GitHub.</p>
+
+      <h3 data-i18n="priv.h10">If something changes</h3>
+      <p data-i18n-html="priv.p16">If the plugin starts handling data differently, I will update this text and the date at the top. You can ask about privacy on the <a href="https://discord.gg/HKRc9FfK43" target="_blank" rel="noopener">Discord server</a> or in <a href="https://t.me/mozumidesu" target="_blank" rel="noopener">Telegram</a>.</p>
+    </div>
   </div>
 </dialog>
 </body>

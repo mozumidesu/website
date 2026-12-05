@@ -1,3 +1,79 @@
+/* ───────── chat demo: a message is typed, translated before sending, a reply is translated from the menu ───────── */
+
+.chat {
+  position: relative; border-radius: var(--r-l); overflow: hidden; font-size: 15px; line-height: 1.5;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.chat__head {
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px 0 18px;
+  border-bottom: 1px solid var(--glass-line); color: var(--ink-2); font-size: 14px; font-weight: 700;
+}
+.chat__head b { color: var(--ink); font-weight: 700; }
+.chat__hash { color: var(--ink-3); font-size: 20px; font-weight: 400; line-height: 1; }
+.chat__state {
+  margin-inline-start: auto; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; min-width: 0; max-width: 72%;
+  border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ink-3); background: var(--glass-hi);
+  transition: color .4s, background-color .4s, box-shadow .4s;
+}
+.chat__state .i { font-size: 14px; }
+.chat__state span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat__head b { white-space: nowrap; }
+.chat.is-on .chat__state { color: var(--on-acc); background: var(--acc); }
+.chat__body { display: flex; flex-direction: column; gap: 18px; padding: 20px 18px 22px; min-height: 250px; }
+.msg { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.msg.is-off { opacity: 0; transform: translateY(10px); }
+.msg__ava { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; }
+.msg__ava img { width: 38px; height: 38px; }
+.msg--them .msg__ava { background: linear-gradient(135deg, var(--acc-hi), var(--acc-lo)); }
+.msg__meta { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.msg__meta b { font-weight: 700; color: var(--ink); }
+.msg__meta time { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); }
+.msg__text { color: var(--ink); overflow-wrap: anywhere; min-height: 1.5em; }
+.msg__orig { margin-top: 3px; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; transition: opacity .5s; }
+.msg__orig.is-off, .msg__tr.is-off { opacity: 0; }
+.msg__tr {
+  margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: var(--kin-soft);
+  border-inline-start: 2px solid var(--kin); transition: opacity .5s;
+}
+.msg__tr small { display: block; font-size: 11.5px; color: var(--kin); font-weight: 700; margin-bottom: 1px; }
+.msg__tr p { color: var(--ink); overflow-wrap: anywhere; }
+.ctx {
+  position: absolute; z-index: 3; top: 28px; inset-inline-end: 6px; width: 190px; padding: 6px; border-radius: 12px;
+  background: var(--glass-strong); box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow);
+  font-size: 13.5px; transform-origin: top right; transition: opacity .25s, transform .35s var(--ease);
+}
+[dir="rtl"] .ctx { transform-origin: top left; }
+.ctx.is-off { opacity: 0; transform: scale(.94); pointer-events: none; }
+.ctx__item { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); }
+.ctx__item .i { font-size: 15px; }
+.ctx__item.is-hot { background: var(--acc); color: var(--on-acc); font-weight: 700; }
+.ctx__bar { height: 8px; margin: 12px 10px; border-radius: 4px; background: var(--line); }
+.ctx__sep { height: 1px; margin: 5px 4px; background: var(--glass-line); }
+.chat__input {
+  display: flex; align-items: center; gap: 10px; margin: 0 14px 14px; height: 50px; padding: 0 8px 0 16px; border-radius: 14px;
+  background: var(--glass-hi); box-shadow: inset 0 0 0 1px var(--glass-line); color: var(--ink);
+}
+.chat__typing { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat__typing:empty::before { content: attr(data-placeholder); color: var(--ink-3); }
+.chat__btn {
+  position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--ink-3);
+  transition: color .3s, background-color .3s;
+}
+.chat__btn .i { font-size: 22px; }
+.chat.is-on .chat__btn { color: var(--acc); }
+.chat__btn.is-busy::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 12px; border: 2px solid var(--acc);
+  border-right-color: transparent; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.chat__tip {
+  position: absolute; bottom: 72px; inset-inline-end: 12px; padding: 7px 11px; border-radius: 10px;
+  background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  transition: opacity .3s, transform .4s var(--ease);
+}
+.chat__tip::after { content: ""; position: absolute; top: 100%; inset-inline-end: 22px; border: 6px solid transparent; border-top-color: var(--ink); }
+.chat__tip.is-off { opacity: 0; transform: translateY(6px); }
+
 
 /* ───────── translate: hero ───────── */
 
@@ -121,10 +197,10 @@
   display: flex; align-items: stretch; gap: 0; border-radius: 14px; overflow: hidden; direction: ltr;
   background: var(--bg-deep); box-shadow: inset 0 0 0 1px var(--line-strong);
 }
-:root[data-theme="light"] .cmd { background: #EDE5D7; }
+:root[data-theme="light"] .cmd { background: var(--bg-2); }
 :root[data-theme="light"] .cmd pre { color: var(--ink); }
-:root[data-theme="light"] .copy { color: var(--ink); border-color: var(--line); background: rgba(27, 22, 18, .04); }
-:root[data-theme="light"] .copy:hover { background: rgba(27, 22, 18, .09); }
+:root[data-theme="light"] .copy { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+:root[data-theme="light"] .copy:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 :root[data-theme="light"] .copy.is-done { color: var(--on-acc); background: var(--acc); }
 .cmd pre {
   flex: 1; min-width: 0; margin: 0; padding: 16px 18px; overflow-x: auto; white-space: pre; tab-size: 2;
@@ -202,29 +278,6 @@
 .help__links small { margin-inline-start: auto; font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; opacity: .7; }
 @media (max-width: 860px) { .help__card { grid-template-columns: minmax(0, 1fr); } }
 
-/* ───────── platforms: tints ───────── */
-
-/* Discord keeps the vermilion of the seal; Telegram takes the gold. Both stay
-   inside the Sumi palette, never the services' own colours. */
-.fork__card--dc, .pother__card--discord {
-  --acc: #D93D23; --acc-hi: #F2603F; --acc-lo: #A82A16; --acc-press: #B8301A; --acc-text: #FF8E70; --on-acc: #FFFFFF;
-}
-.plat--telegram, .fork__card--tg, .pother__card--telegram {
-  --acc: #E2B24F; --acc-hi: #F0C66A; --acc-lo: #B88A2C; --acc-press: #C99A3A; --acc-soft: rgba(226, 178, 79, .16);
-  --acc-text: #F0C66A; --on-acc: #14110F; --glow-a: rgba(226, 178, 79, .13); --glow-b: rgba(217, 61, 35, .06);
-}
-:root[data-theme="light"] .phero__kanji { -webkit-text-stroke-color: color-mix(in srgb, var(--acc) 20%, transparent); }
-/* the marks of AI Translate and of the site stay vermilion on every page */
-.plat--telegram :is(.app-mark, .nav__home) { --acc: #D93D23; --acc-hi: #F2603F; --acc-lo: #A82A16; --on-acc: #FFFFFF; }
-:root[data-theme="light"] .plat--telegram :is(.app-mark, .nav__home) { --acc: #C3321B; --acc-hi: #DB4A2E; --acc-lo: #9C2512; }
-:root[data-theme="light"] :is(.fork__card--dc, .pother__card--discord) {
-  --acc: #C3321B; --acc-hi: #DB4A2E; --acc-lo: #9C2512; --acc-press: #9C2512; --acc-text: #A82912; --on-acc: #FFFFFF;
-}
-:root[data-theme="light"] :is(.plat--telegram, .fork__card--tg, .pother__card--telegram) {
-  --acc: #7E5A0C; --acc-hi: #9A6E12; --acc-lo: #634608; --acc-press: #634608; --acc-soft: rgba(126, 90, 12, .1);
-  --acc-text: #6E4E0A; --on-acc: #FFFFFF; --glass-hi: rgba(126, 90, 12, .06); --glow-a: rgba(126, 90, 12, .09); --glow-b: rgba(195, 50, 27, .05);
-}
-
 /* ───────── translate: where do you chat ───────── */
 
 .fork__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
@@ -257,7 +310,7 @@
 .phero__kanji {
   position: absolute; z-index: -1; inset-block-start: calc(var(--nav-h) + 10px); inset-inline-end: max(var(--pad), calc((100% - var(--maxw)) / 2));
   font-family: var(--font-display); font-size: clamp(170px, 34vw, 520px); line-height: 1; writing-mode: vertical-rl; pointer-events: none;
-  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--acc) 30%, transparent);
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--acc) 18%, transparent);
   animation: kanji-drift 14s var(--ease-io) infinite alternate;
 }
 @keyframes kanji-drift { from { transform: translateY(-2%); } to { transform: translateY(4%); } }
@@ -371,3 +424,9 @@
 .compare h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .compare__lang { font-family: var(--font-mono); font-size: 11px; font-weight: 400; padding: 3px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; opacity: .8; }
 .compare__lang:empty { display: none; }
+
+/* panels over the world are frosted glass, like the tiles on the home page, so the stars and the moon never show through text */
+.tile, .scard, .ptabs, .pother__card--all, .compare > div:not(.is-good), .prov, .install__more > div {
+  background: color-mix(in srgb, var(--bg) 30%, transparent);
+  backdrop-filter: blur(26px) saturate(1.25); -webkit-backdrop-filter: blur(26px) saturate(1.25);
+}

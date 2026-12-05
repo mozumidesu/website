@@ -1,4 +1,4 @@
-/* zolatau.com: shared runtime (theme, languages, navigation, loader, demos, cat) */
+/* zolatau.com: shared runtime (theme, the world, languages, navigation, loader, demos, cat) */
 (() => {
   "use strict";
   const d = document, root = d.documentElement;
@@ -130,32 +130,97 @@
   let readyI18n;
   i18n.ready = new Promise(r => (readyI18n = r));
 
-  /* ── theme: dark by default, the switch opens the new theme in a circle from the button ── */
-  const THEME_BG = { dark: "#14110F", light: "#F4EFE6" };
+  /* ── theme: dark by default; a change plays a sunset or a sunrise, and every colour of the page fades with the sky ── */
+  const THEME_BG = { dark: "#0B0814", light: "#ECEBF8" };
   const theme = {
     get: () => (root.dataset.theme === "light" ? "light" : "dark"),
     meta() { const m = $('meta[name="theme-color"]'); if (m) m.content = THEME_BG[this.get()]; },
     label() {
       $$("[data-theme-toggle]").forEach(b => b.setAttribute("aria-label", i18n.t(this.get() === "dark" ? "theme.toLight" : "theme.toDark") || "Theme"));
     },
-    toggle(btn) {
-      const next = this.get() === "dark" ? "light" : "dark";
-      const apply = () => { root.dataset.theme = next; store.set("theme", next); this.label(); this.meta(); };
-      if (!d.startViewTransition || reduce.matches || !btn) return apply();
-      const r = btn.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.classList.add("vt");
-      const vt = d.startViewTransition(apply);
-      vt.ready.then(() => {
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-          { duration: 1000, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      }).catch(() => {});
-      vt.finished.finally(() => root.classList.remove("vt"));
-    }
+    set(next) {
+      if (next === this.get()) return;
+      root.dataset.theme = next;
+      store.set("theme", next);
+      this.label();
+      this.meta();
+      world.load(next === "dark" ? "n" : "d");
+      emit("theme");
+    },
+    toggle() { this.set(this.get() === "dark" ? "light" : "dark"); }
   };
+
+  /* ── the world: pre-rendered layers of dunes, moved by the scroll; nothing is drawn in 3D while the page runs ── */
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const world = (() => {
+    const el = $(".world"), base = new URL("../img/world/", SELF.src).href;
+    const SIZES = { far: [3200, 1600], mid: [3200, 1600], near: [3200, 1600], bird: [2400, 1200] };
+    /* a picture is shown only once it has arrived; the current theme's first, the other one when the page is idle */
+    const load = cls => $$(`img.${cls}[data-src]`).forEach(img => {
+      const n = img.dataset.src, kind = n.split("-")[0], [a, b] = SIZES[kind];
+      img.sizes = kind === "bird" ? "100vw" : "(orientation: portrait) 170vh, 110vw";
+      img.srcset = `${base}${n}-${b}.webp ${b}w, ${base}${n}-${a}.webp ${a}w`;
+      img.decoding = "async";
+      img.removeAttribute("data-src");
+      const show = () => img.classList.add("is-in");
+      if (img.complete && img.naturalWidth) show(); else img.addEventListener("load", show, { once: true });
+    });
+    load(theme.get() === "dark" ? "n" : "d");
+    addEventListener("load", () => setTimeout(() => load(theme.get() === "dark" ? "d" : "n"), 2500));
+    if (!el) return { load };
+
+    /* the stars are drawn once, tall enough for a phone's toolbar to come and go */
+    const stars = () => {
+      const cv = $(".stars", el);
+      if (!cv) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = Math.max(innerHeight, screen.height || 0);
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
+      const x = cv.getContext("2d");
+      x.scale(dpr, dpr);
+      const count = Math.round(w * h / 5200);
+      for (let i = 0; i < count; i++) {
+        const sx = Math.random() * w, sy = Math.pow(Math.random(), 1.6) * h * .78, r = Math.random() < .06 ? 1.6 : .5 + Math.random() * .8, a = .35 + Math.random() * .65;
+        if (r > 1.2) {
+          const g = x.createRadialGradient(sx, sy, 0, sx, sy, r * 5);
+          g.addColorStop(0, `rgba(235,228,255,${a * .5})`); g.addColorStop(1, "rgba(235,228,255,0)");
+          x.fillStyle = g; x.beginPath(); x.arc(sx, sy, r * 5, 0, 7); x.fill();
+        }
+        x.fillStyle = `rgba(245,240,255,${a})`; x.beginPath(); x.arc(sx, sy, r, 0, 7); x.fill();
+      }
+    };
+    stars();
+
+    /* the ascent: as the page scrolls, the dunes sink and the sky deepens; a mouse moves the ranges a little apart.
+       The screen is measured once per width, so a phone's toolbar sliding in and out does not shake the world */
+    const L = { far: $('[data-layer="far"]', el), mid: $('[data-layer="mid"]', el), near: $('[data-layer="near"]', el) };
+    const sky = $(".sky", el), orbs = $$(".orb", el);
+    let maxY = 1, px = 0, pxTo = 0, raf = 0, VH = innerHeight, lastW = innerWidth;
+    const measure = () => { maxY = Math.max(1, root.scrollHeight - innerHeight); };
+    const place = () => {
+      raf = 0;
+      const vh = VH, y = reduce.matches ? 0 : scrollY;
+      const p = clamp(y / (vh * 1.7), 0, 1), all = clamp(y / maxY, 0, 1);
+      px += (pxTo - px) * .12;
+      if (Math.abs(pxTo - px) > .002) raf = requestAnimationFrame(place);
+      if (L.near) L.near.style.transform = `translate3d(${(px * -18).toFixed(1)}px,${(p * vh * .9).toFixed(1)}px,0)`;
+      if (L.mid) L.mid.style.transform = `translate3d(${(px * -9).toFixed(1)}px,${(p * vh * .58).toFixed(1)}px,0)`;
+      if (L.far) L.far.style.transform = `translate3d(${(px * -4).toFixed(1)}px,${(p * vh * .34).toFixed(1)}px,0)`;
+      if (sky) sky.style.transform = `translate3d(0,${(all * vh * .68).toFixed(1)}px,0)`;
+      const o = `${(px * -2).toFixed(1)}px ${(p * vh * .07).toFixed(1)}px`;
+      orbs.forEach(b => (b.style.translate = o));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(place); };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", () => { measure(); if (innerWidth !== lastW) { lastW = innerWidth; VH = innerHeight; stars(); } ask(); });
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce.matches) addEventListener("pointermove", e => { pxTo = e.clientX / innerWidth * 2 - 1; ask(); }, { passive: true });
+    measure(); place();
+    if (d.fonts) d.fonts.ready.then(() => { measure(); ask(); });
+    on("ready", () => { measure(); ask(); });
+
+    /* the sun and the moon are buttons: the one in the sky sets and the other rises */
+    d.addEventListener("click", e => { const o = e.target.closest && e.target.closest("[data-orb]"); if (o) theme.set(o.dataset.orb === "sun" ? "dark" : "light"); });
+    return { load };
+  })();
 
   /* ── language picker ── */
   const langPicker = () => {
@@ -204,7 +269,7 @@
   const nav = () => {
     const el = $(".nav");
     if (!el) return;
-    on("ready", () => requestAnimationFrame(() => {
+    on("navopen", () => requestAnimationFrame(() => {
       el.classList.add("is-open");
       setTimeout(() => el.classList.add("is-done"), 1300);
     }));
@@ -212,16 +277,21 @@
     const keyboardInside = () => {
       try { return !!el.querySelector(":focus-visible"); } catch { return el.contains(d.activeElement); }
     };
-    let last = scrollY, busy = false;
+    /* the bar hides only after a clear scroll down and comes back on a small scroll up */
+    let last = scrollY, acc = 0, busy = false;
     addEventListener("scroll", () => {
       if (busy) return;
       busy = true;
       requestAnimationFrame(() => {
-        const y = scrollY;
-        const hide = y > last && y > 260 && !root.classList.contains("menu-lock") && !keyboardInside();
-        el.classList.toggle("is-hidden", hide);
-        if (hide) { const m = $(".lang__menu", el); if (m && !m.hidden) { m.hidden = true; $(".nav__lang", el).setAttribute("aria-expanded", "false"); } }
+        const y = scrollY, dy = y - last;
         last = y;
+        acc = dy > 0 ? Math.max(0, acc) + dy : Math.min(0, acc) + dy;
+        if (y < innerHeight * .5 || acc < -36 || root.classList.contains("menu-lock") || keyboardInside()) el.classList.remove("is-hidden");
+        else if (acc > 240) {
+          el.classList.add("is-hidden");
+          const m = $(".lang__menu", el);
+          if (m && !m.hidden) { m.hidden = true; $(".nav__lang", el).setAttribute("aria-expanded", "false"); }
+        }
         busy = false;
       });
     }, { passive: true });
@@ -258,9 +328,8 @@
       addEventListener("resize", () => { edges = null; restBlob(); }, { passive: true });
     }
 
-    /* the seal in the bar shows the label of the section in view, stamped again on every change */
+    /* the seal in the bar shows the section in view, stamped again on every change */
     const stamp = $("[data-stamp]", el), stampText = stamp && $("b", stamp);
-    const home = stampText ? stampText.textContent : "";
     const stampTo = t => {
       if (!stampText || stampText.textContent === t) return;
       stampText.textContent = t;
@@ -271,37 +340,27 @@
       void stamp.offsetWidth;
       stamp.classList.add("is-stamping");
     };
-
-    const anchors = $$('.nav__links a[href^="#"], .menu__links a[href^="#"]');
-    const targets = [...new Set(anchors.map(a => a.hash))].map(h => $(h)).filter(Boolean);
-    const sections = $$("main > section[id]");
-    if (targets.length || sections.length) {
-      const io = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const id = "#" + en.target.id;
-        if (targets.includes(en.target)) {
-          anchors.forEach(a => a.classList.toggle("is-active", a.hash === id));
-          if (!links || !links.matches(":hover")) restBlob();
-        }
-        if (sections.includes(en.target)) {
-          const v = $(".vlabel b", en.target);
-          stampTo(v ? v.textContent : home);
-        }
-      }), { rootMargin: "-45% 0px -50% 0px" });
-      new Set([...targets, ...sections]).forEach(t => io.observe(t));
-    }
-
-    /* the round buttons lean a little toward the pointer */
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce.matches) {
-      $$(".nav__btn, .nav__mark", el).forEach(b => {
-        b.addEventListener("pointermove", e => {
-          const r = b.getBoundingClientRect();
-          const x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
-          b.style.translate = `${(x * 8).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
-        });
-        b.addEventListener("pointerleave", () => { b.style.translate = ""; });
-      });
-    }
+    /* the section in view is the last one whose top has passed 40% of the screen; at the very bottom, the last one */
+    const anchors = $$('.nav__links a[href^="#"], .menu__links a[href^="#"]'), secs = $$("[data-seal]");
+    const home = stampText ? stampText.textContent : "";
+    let cur = null;
+    const pick = () => {
+      if (!secs.length) return;
+      const line = innerHeight * .4;
+      let s = null;
+      for (const x of secs) if (x.getBoundingClientRect().top <= line) s = x;
+      if (innerHeight + scrollY >= root.scrollHeight - 4) s = secs[secs.length - 1];
+      if (s === cur) return;
+      cur = s;
+      anchors.forEach(a => a.classList.toggle("is-active", !!s && a.hash === "#" + s.id));
+      if (!links || !links.matches(":hover")) restBlob();
+      stampTo(s ? s.dataset.seal : home);
+    };
+    let pk = 0;
+    const pickSoon = () => { if (!pk) pk = requestAnimationFrame(() => { pk = 0; pick(); }); };
+    addEventListener("scroll", pickSoon, { passive: true });
+    addEventListener("resize", pickSoon);
+    on("navopen", pick);
 
     /* the language button in the footer opens the picker in the bar */
     $$("[data-lang-open]").forEach(b => b.addEventListener("click", e => {
@@ -311,7 +370,7 @@
       if (l) l.click();
     }));
 
-    $$("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => theme.toggle(b)));
+    $$("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => theme.toggle()));
   };
 
   /* ── mobile menu ── */
@@ -328,6 +387,7 @@
       root.classList.toggle("menu-lock", v);
     };
     btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    i18n.on(() => btn.setAttribute("aria-label", i18n.t(btn.getAttribute("aria-expanded") === "true" ? "nav.close" : "nav.menu")));
     m.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
     d.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("is-open")) { set(false); btn.focus(); } });
     matchMedia("(min-width: 861px)").addEventListener("change", e => { if (e.matches) set(false); });
@@ -397,62 +457,72 @@
     });
   }
 
-  /* ── loader ── */
-  const GREET = {
-    de: "Hallo", en: "Hello", es: "Hola", fr: "Bonjour", id: "Halo", pt: "Olá", ro: "Salut", ru: "Привет", uk: "Привіт",
-    tr: "Merhaba", vi: "Xin chào", ar: "مرحبا", th: "สวัสดี", ja: "こんにちは", zh: "你好", be: "Прывітанне"
-  };
+  /* ── loader: once a session. The seal glows, the ground brightens, the name writes itself, and the seal flies into the bar ── */
   const loader = async () => {
-    const el = $(".loader");
-    let seen = null;
-    try { seen = sessionStorage.getItem("zl-seen"); } catch {}
-    const finish = () => { root.classList.add("is-ready"); emit("ready"); };
-    await i18n.ready;
-    if (!el || seen || reduce.matches) {
-      if (el) el.remove();
-      root.classList.add("no-loader");
-      finish();
+    const ld = $(".ld");
+    const go = () => { root.classList.add("is-ready"); emit("ready"); };
+    if (!ld || !root.classList.contains("loading")) {
+      if (ld) ld.remove();
+      root.classList.remove("loading");
+      await i18n.ready;
+      go();
+      emit("navopen");
       return;
     }
+    /* seen once a session on both domains: a cookie without an expiry ends with the browser session */
     try { sessionStorage.setItem("zl-seen", "1"); } catch {}
-    const word = $("[data-loader-word]", el), count = $("[data-loader-count]", el);
-    const L = i18n.lang;
-    const words = Object.entries(GREET).filter(([k]) => k !== L).sort(() => Math.random() - 0.5);
-    let target = 0.08;
-    const img = $(".portrait__img img") || $(".thero img");
-    const jobs = [
-      d.fonts ? d.fonts.ready : Promise.resolve(),
-      img && !img.complete ? new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }) : Promise.resolve(),
-      d.readyState === "complete" ? Promise.resolve() : new Promise(r => addEventListener("load", r, { once: true }))
-    ];
-    let finished = 0;
-    jobs.forEach(j => j.then(() => { finished++; target = Math.max(target, 0.08 + (0.92 * finished) / jobs.length); }));
-    const t0 = performance.now(), MIN = 1150, MAX = 4000;
-    let p = 0, wi = 0, swap = 0;
-    await new Promise(res => {
-      const frame = now => {
-        const t = now - t0;
-        const goal = t > MAX ? 1 : Math.min(target, t / MIN);
-        p = Math.min(goal, p + Math.max(0.004, (goal - p) * 0.09));
-        el.style.setProperty("--p", p.toFixed(4));
-        count.textContent = String(Math.round(p * 100)).padStart(3, "0");
-        if (now - swap > 200 && p < 0.95) {
-          const [code, text] = words[wi++ % words.length];
-          word.textContent = text;
-          word.lang = code;
-          swap = now;
-        }
-        if (p >= 0.999) { word.textContent = GREET[L]; word.lang = L; res(); }
-        else requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
+    if (onDomain) d.cookie = "zl-seen=1; domain=zolatau.com; path=/; SameSite=Lax; Secure";
+    const w = $(".ld__word", ld), txt = w.textContent;
+    w.textContent = "";
+    [...txt].forEach((ch, i) => {
+      const s = d.createElement("span");
+      s.textContent = ch === " " ? " " : ch;
+      s.style.transitionDelay = i * 34 + "ms";
+      w.appendChild(s);
     });
-    await sleep(200);
-    el.classList.add("is-done");
-    await sleep(120);
-    finish();
-    await sleep(1100);
-    el.remove();
+    setTimeout(() => ld.classList.add("on"), 60);
+    setTimeout(() => ld.classList.add("lit"), 420);
+    setTimeout(() => ld.classList.add("write"), 640);
+    const t0 = performance.now();
+    const first = $(".dune img[srcset]");
+    const pic = first && !first.complete ? new Promise(r => { first.addEventListener("load", r, { once: true }); first.addEventListener("error", r, { once: true }); }) : Promise.resolve();
+    const skip = new Promise(r => ld.addEventListener("click", r, { once: true }));
+    await Promise.race([Promise.all([pic, i18n.ready]).then(() => sleep(Math.max(0, 1500 - (performance.now() - t0)))), sleep(3000), skip]);
+    await i18n.ready;
+
+    /* the flying seal is a copy of the bar's own seal, scaled up to the loader's, so both ends of the flight are the same picture */
+    const mk = $(".stamp", ld), to = $(".nav__mark .stamp");
+    if (to) {
+      const a = mk.getBoundingClientRect(), b = to.getBoundingClientRect();
+      const ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      const s = to.offsetWidth || 36, k = (mk.offsetWidth || 64) / s, word = $("b", mk).textContent;
+      const fl = to.cloneNode(true);
+      fl.removeAttribute("data-stamp");
+      fl.className = "stamp flyer";
+      const fb = $("b", fl);
+      fb.textContent = word;
+      fb.className = "is-" + ([...word].length <= 1 ? 1 : [...word].length <= 2 ? 2 : 4);
+      Object.assign(fl.style, { left: bx - s / 2 + "px", top: by - s / 2 + "px", width: s + "px", height: s + "px", transform: `translate(${(ax - bx).toFixed(1)}px,${(ay - by).toFixed(1)}px) scale(${k.toFixed(3)}) rotate(-4deg)` });
+      d.body.appendChild(fl);
+      mk.style.visibility = "hidden";
+      root.classList.add("landing");
+      void fl.offsetWidth;
+      requestAnimationFrame(() => { fl.classList.add("is-flying"); fl.style.transform = "rotate(-4deg)"; });
+      /* it lands into a glass circle that has opened around it, presses in, and the bar opens */
+      setTimeout(() => {
+        root.classList.remove("loading", "landing");
+        fl.remove();
+        to.classList.remove("is-landed", "is-stamping");
+        void to.offsetWidth;
+        to.classList.add($("b", to).textContent === word ? "is-landed" : "is-stamping");
+        emit("navopen");
+      }, 870);
+    } else {
+      setTimeout(() => { root.classList.remove("loading"); emit("navopen"); }, 600);
+    }
+    ld.classList.add("out");
+    setTimeout(go, 160);
+    setTimeout(() => ld.remove(), 950);
   };
 
   /* ── chat demo: a message is typed, translated before sending, a reply is translated from the menu ── */
@@ -574,7 +644,80 @@
     });
   };
 
-  /* ── the cat ── */
+  /* ── pointer-origin hover: the fill grows from where the pointer came in ── */
+  const HOVER = ".pb, .btn";
+  const hoverFill = () => {
+    /* the wider the element, the longer the fill takes to cover it: .45 s for a small button, .9 s for a full row */
+    const grow = w => (0.45 + 0.45 * Math.min(1, Math.max(0, (w - 60) / 840))).toFixed(2) + "s";
+    /* links whose text changes colour where the fill has reached carry a copy of their content in the fill colour */
+    $$(".reveal").forEach(el => {
+      const over = el.firstElementChild.cloneNode(true);
+      over.classList.add("over");
+      over.setAttribute("aria-hidden", "true");
+      el.appendChild(over);
+    });
+    const place = (el, e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty("--x", x + "px");
+      el.style.setProperty("--y", y + "px");
+      el.style.setProperty("--r", Math.ceil(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y))) + 1 + "px");
+      el.style.setProperty("--pb-in", grow(r.width));
+    };
+    const at = e => e.target.closest && e.target.closest(HOVER);
+    d.addEventListener("pointerover", e => {
+      if (e.pointerType === "touch") return;
+      const el = at(e);
+      if (!el || el.contains(e.relatedTarget)) return;
+      place(el, e);
+      el.classList.add("is-hot");
+    });
+    d.addEventListener("pointerout", e => {
+      if (e.pointerType === "touch") return;
+      const el = at(e);
+      if (!el || el.contains(e.relatedTarget)) return;
+      place(el, e);
+      el.classList.remove("is-hot");
+    });
+    /* on a touch screen the fill answers a tap: a finger that moves, or that the page takes for scrolling, fills nothing */
+    let press = null;
+    const drop = () => { if (!press) return; clearTimeout(press.t); press.el.classList.remove("is-hot"); press = null; };
+    d.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse") return;
+      const el = at(e);
+      drop();
+      if (!el) return;
+      clearTimeout(el._pt);
+      place(el, e);
+      el.style.setProperty("--pb-in", ".3s");
+      press = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => { if (press && press.el === el) el.classList.add("is-hot"); }, 140) };
+    }, { passive: true });
+    d.addEventListener("pointermove", e => { if (press && e.pointerType !== "mouse" && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) drop(); }, { passive: true });
+    d.addEventListener("pointerup", e => {
+      if (!press || e.pointerType === "mouse") return;
+      const el = press.el;
+      clearTimeout(press.t);
+      press = null;
+      el.classList.add("is-hot");
+      el._pt = setTimeout(() => el.classList.remove("is-hot"), 520);
+    });
+    d.addEventListener("pointercancel", drop);
+    addEventListener("scroll", drop, { passive: true });
+    $$(".reveal").forEach(el => el.addEventListener("contextmenu", e => { if (matchMedia("(pointer: coarse)").matches) e.preventDefault(); }));
+    /* keyboard focus fills from the centre */
+    d.addEventListener("focusin", e => {
+      const el = e.target.closest && e.target.closest(HOVER);
+      if (!el) return;
+      el.style.removeProperty("--x");
+      el.style.removeProperty("--y");
+      el.style.setProperty("--r", Math.ceil(Math.hypot(el.offsetWidth, el.offsetHeight) / 2) + 1 + "px");
+      el.style.setProperty("--pb-in", grow(el.offsetWidth));
+    });
+  };
+
+  /* ── the cat: its eyes follow you; every tap is a new move, and a meow in some language ── */
+  const MEOWS = ["мяу", "にゃー", "meow", "야옹", "miau", "喵", "miaou", "miyav"];
+  const MOVES = ["hop", "wiggle", "stretch", "bounce", "spin", "shake"];
   const cats = () => {
     $$(".cat").forEach(cat => {
       const pupils = $(".pupils", cat), say = $(".cat__say", cat);
@@ -586,32 +729,50 @@
         // Far away the eyes are turned all the way; near the face they look
         // straight at the pointer, so the pupils sit in the middle again.
         const reach = Math.min(1, m / (r.width * 1.2 || 1));
-        pupils.style.transform = `translate(${((dx / m) * 2.6 * reach).toFixed(2)}px, ${((dy / m) * 1.4 * reach).toFixed(2)}px)`;
+        pupils.style.transform = `translate(${((dx / m) * 1.9 * reach).toFixed(2)}px, ${((dy / m) * 1.2 * reach).toFixed(2)}px)`;
       }, { passive: true });
-      let t;
+      /* a shuffled bag of moves, so none repeats until all of them have played; the first meow is in the reader's language */
+      let n = 0, t, bag = [], last = "";
+      const nextMove = () => {
+        if (!bag.length) { bag = MOVES.slice().sort(() => Math.random() - .5); if (bag[0] === last) bag.push(bag.shift()); }
+        return (last = bag.shift());
+      };
       cat.addEventListener("click", () => {
-        if (say) say.textContent = i18n.t("cat.meow");
+        const own = i18n.t("cat.meow") || "meow", list = [own, ...MEOWS.filter(m => m !== own)];
+        if (say) say.textContent = list[n++ % list.length];
         cat.classList.remove("is-happy");
         void cat.offsetWidth;
+        cat.dataset.move = reduce.matches ? "" : nextMove();
         cat.classList.add("is-happy");
         clearTimeout(t);
-        t = setTimeout(() => cat.classList.remove("is-happy"), 1500);
+        t = setTimeout(() => cat.classList.remove("is-happy"), 1600);
       });
+      /* the cat in the footer sits on the T of the surname, measured from the letter itself */
+      const mark = cat.closest(".foot__mark"), mega = mark && $(".mega", mark);
+      if (!mega) return;
+      const sit = () => {
+        const tn = mega.firstChild, i = tn && tn.nodeType === 3 ? tn.textContent.indexOf("T") : -1;
+        if (i < 0) return;
+        const rg = d.createRange();
+        rg.setStart(tn, i); rg.setEnd(tn, i + 1);
+        const a = rg.getBoundingClientRect(), b = mark.getBoundingClientRect();
+        if (a.width) cat.style.left = (a.left + a.width / 2 - b.left).toFixed(1) + "px";
+      };
+      sit();
+      addEventListener("resize", sit);
+      if (d.fonts) d.fonts.ready.then(sit);
     });
   };
 
-  /* ── small things ── */
-  const clock = () => {
-    const els = $$("[data-clock]");
-    if (!els.length) return;
-    const tick = () => {
-      let s = "";
-      try { s = new Intl.DateTimeFormat(i18n.lang, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Minsk" }).format(new Date()); } catch {}
-      els.forEach(e => (e.textContent = s));
-    };
-    tick();
-    setInterval(tick, 15000);
-    i18n.on(tick);
+  /* ── privacy: a calm sheet over the page, from the link in the footer ── */
+  const privacy = () => {
+    const dlg = $("#privacy");
+    if (!dlg || !dlg.showModal) return;
+    $$("[data-privacy]").forEach(b => b.addEventListener("click", () => dlg.showModal()));
+    $$("[data-privacy-close]", dlg).forEach(b => b.addEventListener("click", () => dlg.close()));
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    /* zolatau.com/#privacy opens it once the page is ready */
+    on("ready", () => { if (location.hash === "#privacy" && !dlg.open) dlg.showModal(); });
   };
 
   // An extension can take the clipboard over and still answer as though it had
@@ -667,7 +828,7 @@
   };
 
   const reveal = () => {
-    const els = $$(".rv, .langs");
+    const els = $$(".rv");
     const all = () => els.forEach(el => el.classList.add("is-in"));
     if (reduce.matches || !("IntersectionObserver" in window)) return all();
     addEventListener("beforeprint", all);
@@ -683,42 +844,6 @@
     if (!els.length || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-still", !e.isIntersecting)));
     els.forEach(el => io.observe(el));
-  };
-
-  /* ── pointer-origin hover: the fill grows from where the pointer came in ── */
-  const HOVER = ".pb, .btn";
-  const hoverFill = () => {
-    const place = (el, e) => {
-      const r = el.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      el.style.setProperty("--x", x + "px");
-      el.style.setProperty("--y", y + "px");
-      el.style.setProperty("--r", Math.ceil(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y))) + 1 + "px");
-      el.style.setProperty("--pb-in", grow(r.width));
-    };
-    /* the wider the element, the longer the fill takes to cover it: .45 s for a small button, .9 s for a full row */
-    const grow = w => (0.45 + 0.45 * Math.min(1, Math.max(0, (w - 60) / 840))).toFixed(2) + "s";
-    d.addEventListener("pointerover", e => {
-      const el = e.target.closest && e.target.closest(HOVER);
-      if (!el || el.contains(e.relatedTarget)) return;
-      place(el, e);
-      el.classList.add("is-hot");
-    });
-    d.addEventListener("pointerout", e => {
-      const el = e.target.closest && e.target.closest(HOVER);
-      if (!el || el.contains(e.relatedTarget)) return;
-      place(el, e);
-      el.classList.remove("is-hot");
-    });
-    /* keyboard focus fills from the centre */
-    d.addEventListener("focusin", e => {
-      const el = e.target.closest && e.target.closest(HOVER);
-      if (!el) return;
-      el.style.removeProperty("--x");
-      el.style.removeProperty("--y");
-      el.style.setProperty("--r", Math.ceil(Math.hypot(el.offsetWidth, el.offsetHeight) / 2) + 1 + "px");
-      el.style.setProperty("--pb-in", grow(el.offsetWidth));
-    });
   };
 
   /* ── platform chooser: a small window with Discord and Telegram ── */
@@ -760,7 +885,6 @@
     dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
     $$("[data-pick-close]", dlg).forEach(b => b.addEventListener("click", close));
   };
-
 
   /* ── tabs: arrow keys, Home and End; the first visit opens the tab for this computer ── */
   const tabsets = () => {
@@ -908,7 +1032,11 @@
   };
 
   /* ── start ── */
-  window.ZL = { $, $$, i18n, store, scramble, chars, sleep, reduce, on, emit, theme, demoData };
+  /* a page script that runs after the page is ready still gets its turn */
+  const whenReady = f => (root.classList.contains("is-ready") ? f() : on("ready", f));
+  window.ZL = { $, $$, i18n, store, scramble, chars, sleep, reduce, on, emit, theme, world, demoData, whenReady };
+  /* no transitions until the first frames are on screen, so the page never plays a sunset while it loads */
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-anim")));
   localLinks();
   theme.label();
   theme.meta();
@@ -922,10 +1050,11 @@
   marquees();
   hoverFill();
   picker();
+  privacy();
   tabsets();
   faqs();
   examples();
   rails();
-  i18n.set(i18n.lang).then(() => { clock(); readyI18n(); });
+  i18n.set(i18n.lang).then(readyI18n);
   loader();
 })();

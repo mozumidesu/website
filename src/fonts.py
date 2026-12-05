@@ -2,10 +2,7 @@
 """Copies the web fonts the site needs and writes assets/css/fonts.css.
 Japanese is subset to the characters the site actually uses."""
 import pathlib, re, shutil, subprocess
-from fontTools import subset as ftsubset
-from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
 
 X = pathlib.Path('/tmp/claude-0/fonts/x')
 P = pathlib.Path(__file__).resolve().parent.parent / 'public'
@@ -91,12 +88,13 @@ face('ZL Display', 'dela-ja-decor.woff2', 400, urange_of(got))
 got = subset(dsrc, full_chars, 'dela-ja.woff2')
 face('ZL Display', 'dela-ja.woff2', 400, urange_of(got))
 
-# text: Zen Kaku Gothic New + IBM Plex Sans Arabic / Thai
+# text: Onest for Latin, Cyrillic and Vietnamese, at any weight; IBM Plex Sans for Arabic, Thai and Korean;
+# Zen Kaku Gothic New for Japanese. "ZL Text Latin" leaves Japanese out, so Chinese takes the system's Chinese face
 for fam in ['ZL Text', 'ZL Text Latin']:
+    for s in ['cyrillic', 'vietnamese', 'latin-ext', 'latin']:  # latin last: it wins the codepoints latin-ext also claims
+        fn = copy(onest, f'onest-{s}-wght-normal.woff2', f'onest-{s}.woff2')
+        face(fam, fn, '100 900', rng('onest', s))
     for w in (400, 500, 700):
-        for s in ['cyrillic', 'latin-ext', 'latin']:
-            fn = copy(zen, f'zen-kaku-gothic-new-{s}-{w}-normal.woff2', f'zen-{s}-{w}.woff2')
-            face(fam, fn, w, rng('zen-kaku-gothic-new', s))
         fn = copy(plexar, f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2', f'plexar-arabic-{w}.woff2')
         face(fam, fn, w, rng('ibm-plex-sans-arabic', 'arabic'))
         fn = copy(plexth, f'ibm-plex-sans-thai-thai-{w}-normal.woff2', f'plexth-thai-{w}.woff2')
@@ -112,72 +110,13 @@ for w in (400, 700):
     got = subset(zen / f'zen-kaku-gothic-new-japanese-{w}-normal.woff2', chars, f'zen-ja-{w}.woff2')
     face('ZL Text', f'zen-ja-{w}.woff2', w, urange_of(got))
 
-# text, missing letters: Zen Kaku Gothic New has no ă ș ț, no Ukrainian і ї є and no
-# Vietnamese vowels, so the browser used to drop to a system font for exactly those
-# letters and they stood out. They come from Onest instead, scaled to Zen's x-height
-# and cap-height and set to the Onest weight whose stems match Zen's.
-def shape(font):
-    cm, gs, k = font.getBestCmap(), font.getGlyphSet(), 1000 / font['head'].unitsPerEm
-    def box(ch):
-        bp = BoundsPen(gs); gs[cm[ord(ch)]].draw(bp); return bp.bounds
-    return {'lo': box('x')[3] * k, 'up': box('H')[3] * k,
-            'stem-lo': (box('l')[2] - box('l')[0]) * k, 'stem-up': (box('I')[2] - box('I')[0]) * k}
-
-onest_file = {s: onest / f'onest-{s}-wght-normal.woff2' for s in ('latin-ext', 'cyrillic', 'vietnamese', 'latin')}
-def onest_at(weight, part='latin'):
-    return instantiateVariableFont(TTFont(onest_file[part]), {'wght': weight}, inplace=False)
-
-zen_shape = {w: shape(TTFont(zen / f'zen-kaku-gothic-new-latin-{w}-normal.woff2')) for w in (400, 500, 700)}
-onest_shape = shape(onest_at(400))
-curve = [(w, shape(onest_at(w))) for w in range(100, 901, 25)]
-
-def onest_weight(stem, key):
-    prev = curve[0]
-    for pt in curve[1:]:
-        if pt[1][key] >= stem:
-            a, b = prev[1][key], pt[1][key]
-            return round(prev[0] + (pt[0] - prev[0]) * (stem - a) / (b - a)) if b > a else pt[0]
-        prev = pt
-    return curve[-1][0]
-
-zen_has = set()
-for s in ('latin', 'latin-ext', 'cyrillic'):
-    zen_has |= set(TTFont(zen / f'zen-kaku-gothic-new-{s}-400-normal.woff2').getBestCmap())
-onest_has = {s: set(TTFont(f).getBestCmap()) for s, f in onest_file.items()}
-alphabets = set('ăĂâÂîÎșȘțȚ') | set('çÇğĞıİöÖşŞüÜ') | set('ґҐєЄіІїЇ')  # Romanian, Turkish, Ukrainian in full
-groups = {}
-for c in sorted(set(text) | alphabets):
-    if not c.isalpha() or ord(c) in zen_has:
-        continue
-    part = next((s for s in ('latin-ext', 'cyrillic', 'vietnamese', 'latin') if ord(c) in onest_has[s]), None)
-    if part:
-        groups.setdefault((part, 'lo' if c.islower() else 'up'), set()).add(c)
-
-for (part, grp), chars in sorted(groups.items()):
-    adjust = zen_shape[400][grp] / onest_shape[grp]
-    for w in (400, 500, 700):
-        f = onest_at(onest_weight(zen_shape[w]['stem-' + grp] / adjust, 'stem-' + grp), part)
-        opt = ftsubset.Options(); opt.layout_features = []; opt.hinting = False; opt.desubroutinize = True
-        cut = ftsubset.Subsetter(options=opt); cut.populate(text=''.join(sorted(chars))); cut.subset(f)
-        fn = f'onest-fill-{part}-{grp}-{w}.woff2'
-        f.flavor = 'woff2'; f.save(OUT / fn)
-        got = {chr(c) for c in f.getBestCmap()} & chars
-        for fam in ('ZL Text', 'ZL Text Latin'):
-            face(fam, fn, w, urange_of(got), f'size-adjust:{adjust * 100:.2f}%;')
-    print('fill', part, grp, ''.join(sorted(chars)))
-
 
 # mono: Martian Mono, variable weight and width
 for s in ['cyrillic', 'latin-ext', 'latin']:
     fn = copy(mono, f'martian-mono-{s}-standard-normal.woff2', f'martian-{s}.woff2')
     face('ZL Mono', fn, '100 800', rng('martian-mono', s), 'font-stretch:75% 112.5%;')
 
-# Vietnamese body text: Onest
-for s in ['cyrillic', 'vietnamese', 'latin-ext', 'latin']:
-    fn = copy(onest, f'onest-{s}-wght-normal.woff2', f'onest-{s}.woff2')
-    face('ZL Onest', fn, '100 900', rng('onest', s))
-
-(P / 'assets/css/fonts.css').write_text('/* fonts: Dela Gothic One, Zen Kaku Gothic New, Martian Mono, Onest (SIL OFL 1.1); IBM Plex Sans Arabic, Thai and KR (SIL OFL 1.1) */\n' + '\n'.join(faces) + '\n')
+(P / 'assets/css/fonts.css').write_text('/* fonts: Dela Gothic One, Onest, Zen Kaku Gothic New, Martian Mono (SIL OFL 1.1); IBM Plex Sans Arabic, Thai and KR (SIL OFL 1.1) */\n' + '\n'.join(faces) + '\n')
 total = sum(f.stat().st_size for f in OUT.glob('*.woff2'))
 print(len(faces), 'faces;', len(list(OUT.glob('*.woff2'))), 'files;', total // 1024, 'KB total')
 for f in sorted(OUT.glob('*ja*')): print(' ', f.name, f.stat().st_size // 1024, 'KB')

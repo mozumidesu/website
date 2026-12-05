@@ -1,17 +1,17 @@
-# Design notes: "Horizon"
+# Design notes: the ascent over the dunes
 
-The direction agreed with the owner for the whole site, the future
-zolatau.com/discord and zolatau.com/telegram pages included. Since phase 1b the
-palette is "Sumi" (ink and vermilion): warm ink black, the vermilion of the
-茂住 seal, a little gold, and washi paper for the light theme. Dela Gothic One
-for display, Zen Kaku Gothic New for text, Martian Mono for small labels,
-tategaki section labels, the seal and the cat. The site feels alive and
-borderless: text drifts, rails run sideways off the edge of the screen, the
-footer never ends.
+The direction agreed with the owner for the whole site, in rounds on the
+prototype "Подъём над дюнами" (an Artifact, the source of every decision
+below). Every page stands in one world: a desert of soft dunes under a sky.
+Scrolling down the page is a slow ascent, the dunes sink and the sky deepens,
+until the footer looks out over the dunes from above. Dark is a violet night
+with stars and a moon, light is a blue day with a sun. Text sits directly on
+that world or on frosted glass; there are no boxes for their own sake.
 
-The owner chose the palette, the hero line, the menu and the footer in the
-Artifact "zolatau.com redesign choices"; the earlier directions are in
-"Редизайн zolatau.com".
+Dela Gothic One for display, Onest for text (IBM Plex Sans for Arabic, Thai
+and Korean, Zen Kaku Gothic New for Japanese), Martian Mono for small labels.
+The 茂住 seal, the kanji of each section and the white cat carry the
+character.
 
 ## Rules
 
@@ -20,136 +20,130 @@ Artifact "zolatau.com redesign choices"; the earlier directions are in
   cookie `zl-theme` / `zl-lang` on `.zolatau.com`, plus `localStorage`. The
   inline head script applies them before the first paint.
 - **No em dashes** in the site's text.
+- **No counts as selling points.** No "16 languages", no "4 providers": a
+  number appears only where it is a fact someone needs (a step, a limit).
 - **Unofficial**: no Discord or Telegram logo as the site's own branding. Their
   icons appear only beside a link to that service.
 - **Complete at rest**: everything meant to be read is visible without
-  scrolling to it or waiting for an animation. Motion only decorates.
-- **Performance**: animate `transform` and `opacity` only. Marquees pause when
-  off screen or when the tab is hidden. No library, no framework.
+  waiting for an animation, and with scripts off. Motion only decorates.
+- **Performance**: animate `transform`, `opacity` and the registered colour
+  tokens only. Nothing is drawn in 3D while the page runs: the world is
+  pictures rendered beforehand. The current theme's pictures load first, the
+  other theme's when the page is idle. The fonts the name and the demo will
+  show are fetched up front, so no face arrives in the middle of an animation.
 
 ## Tokens
 
-Defined once in `src/css/10-base.css`. Components use tokens, never literals
+Defined once in `src/css/10-base.css`. Every colour token is a registered
+custom property (`@property`, syntax `<color>`), so a change of theme fades all
+of them together with the sky in 2.2 s. Components use tokens, never literals
 that read in one theme only.
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
-| `--bg` | `#14110F` | `#F4EFE6` | page (also `theme-color`) |
-| `--bg-deep` | `#0C0A09` | `#EAE3D6` | loader, command blocks |
-| `--surface` / `--surface-2` | `#201B17` / `#2A231E` | `#FFFDF8` / `#FAF6EF` | cards |
-| `--ink` | `#F3EDE3` | `#1B1612` | text |
-| `--ink-2` | `#C9BFB1` | `#4A4038` | secondary text |
-| `--ink-3` | `#A09485` | `#6A5E53` | labels; 4.5:1 or better on `--bg` and `--surface` in both themes |
-| `--acc` / `--acc-hi` / `--acc-lo` | `#D93D23` / `#F2603F` / `#A82A16` | `#C3321B` / `#DB4A2E` / `#9C2512` | the one accent, vermilion; white text on `--acc` is 4.5:1 or better |
-| `--acc-press` | `#B8301A` | `#9C2512` | hover fill of accent buttons, so white text keeps its contrast |
-| `--acc-text` | `#FF8E70` | `#A82912` | accent as text |
-| `--kin` / `--kin-soft` | `#E2B24F` | `#7E5A0C` | second colour, gold: live dot, translations |
-| `--shu` / `--on-shu` | `#D93D23` / `#FFF6EC` | `#C3321B` / `#FFF6EC` | the seal in the bar and the footer |
-| `--hanko` / `--hanko-ink` | `#2A1F19` / `#F3EDE3` | `#1B1612` / `#F4EFE6` | the seal on the portrait, ink so it reads on the vermilion disc |
-| `--ground` | `--ink-2` | `--ink` | the horizon line the footer cat walks on |
-| `--word` / `--word-line` | soft fill / outline | ink / ink | the footer wordmark band |
-| `--cat-fur` | `#F3EDE3` | `#FFFFFF` | the cat is white in both themes |
-| `--cat-outline` | `none` | ink outline | so the white cat keeps its shape on light |
+| `--bg` / `--bg-2` | `#0B0814` / `#120D22` | `#ECEBF8` / `#F7F7FD` | page (also `theme-color`) and raised surfaces |
+| `--ink` / `--ink-2` / `--ink-3` | `#EEE9FF` / `#CDC5EA` / `#9C94BE` | `#262C5E` / `#40477D` / `#5A6094` | text, secondary text, labels |
+| `--ink-head` | `#EEE9FF` | `#343C72` | headings and large type; a little softer than `--ink` in light |
+| `--acc` / `--acc-hi` / `--acc-lo` | `#A78BFA` / `#C4B5FD` / `#7C5CF0` | `#4158D6` / `#6A80EE` / `#2F42B5` | the one accent: violet at night, blue by day |
+| `--acc-head` | `#A78BFA` | `#4B63DE` | the accent in headings (the surname, the wordmark's lower half) |
+| `--acc-text` / `--acc-soft` | `#C4B5FD` / violet 16 % | `#3447BF` / blue 14 % | accent as text; tag backgrounds |
+| `--on-acc` | `#140E26` | `#FFFFFF` | text on `--acc` |
+| `--line` / `--line-strong` | ink 12 % / 24 % | ink 14 % / 26 % | rules and outlines |
+| `--glass` / `--glass-line` / `--glass-hi` / `--glass-strong` | | | frosted panels, their edge, their highlight, dialogs |
+| `--seal` / `--on-seal` | `#7C5CF0` / white | `#4158D6` / white | the seal in the bar, the loader and the footer |
+| `--bubble` / `--on-bubble` | | | the cat's speech bubble |
+| `--cat-fur` | `#F3EDE3` | `#FFFFFF` | the cat is white in both themes, without an outline |
+| `--n` | 0 | 1 | how far the sky has turned to night; drives the world's crossfade |
 
-The favicons and the apple-touch icons use the same vermilion gradient.
-
-Radii: 10, 16, 26, pill. Gutter `--pad`: 18 to 64 px. Content width 1320 px.
+Radii: `--r-s` 12, `--r-m` 18, `--r-l` 28, pill. Gutter `--pad` 20 px.
+Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
 
 ## Motion
 
-- Easing `--ease` `cubic-bezier(.16, 1, .3, 1)` for entrances and hovers,
-  `--ease-io` for the loader's split and the theme circle.
-- Hover: the pointer-origin fill grows in .45 s on a small button and up to
-  .9 s on a full-width row (`--pb-in`, set by `site.js` from the width), with
-  an easing that keeps the growth visible; it leaves in .42 s. Other hovers
-  .3 to .5 s. Entrances: under 1.1 s. Marquees: 60 to 120 s a loop.
-- `prefers-reduced-motion: reduce`: no marquee, no scramble, no hop; fills
-  appear at once; content is in its final state.
-- The name changes script every 3.6 s while it is on screen.
+- Easing `--ease` `cubic-bezier(.2, .7, .1, 1)` for entrances and hovers,
+  `--ease-io` for the theme and the world.
+- **Theme**: the sun or the moon sets and the other rises, the sky, the dunes
+  and every token fade in 2.2 s. The sun and the moon are buttons too.
+- **Ascent**: the near dunes move with 90 % of a screen over the first 1.7
+  screens of scroll, the middle ones 58 %, the far ones 34 %; the sky moves
+  over the whole page. A mouse moves the ranges a little apart. The screen is
+  measured once per width, so a phone's toolbar does not shake the world.
+- **Loader**: once a browser session across both domains (a session cookie on
+  `.zolatau.com` and `sessionStorage`). The seal glows in, the ground
+  brightens, the name writes itself, then the seal flies into the bar, where a
+  glass circle has opened for it; it presses in and the bar opens. At most
+  3 s; a click skips it. Never with reduced motion, never on the 404.
+- **Hover** (`.pb`): the pointer-origin fill grows in .45 s on a small button
+  and up to .9 s on a full row. On a touch screen it answers a tap only, never
+  a scroll.
+- **Entrances**: blocks come in from a blur (`.rv`), the hero in a short
+  sequence (`.as`). Under 1 s each.
+- **The first name** changes script every 2.8 s while on screen: the old
+  spelling leaves in a blur, the new one comes. It starts from the reader's
+  own language.
+- **My languages** rise from under their lines as one group, a beat apart; the
+  rows above sink a little as the page goes on.
+- `prefers-reduced-motion: reduce`: no loader, no ascent, no name changes, no
+  typing; everything in its final state.
 
 ## Components
 
-**Pointer-origin hover (`.pb`).** `site.js` sets `--x`, `--y` (where the
-pointer entered or left, in px) and `--r` (distance to the farthest corner)
-on the element; `::before` is a circle of radius `--r` centred on the pointer,
-scaled from 0 to 1. Keyboard focus fills from the centre. Fill colour comes
-from `--pb-fill`. Used on buttons, nav links, footer links, contact rows, rail
-cards and rail buttons.
+**World (`.world`).** Fixed behind everything: the sky, a canvas of stars drawn
+once, the glow on the horizon, the sun and the moon, and three ranges of dunes
+(`far`, `mid`, `near`), each a pre-rendered WebP for day and for night at two
+widths (`public/assets/img/world/`). A picture is shown only once it has
+arrived. The footer has its own picture: the dunes seen from above.
 
-**Nav pill.** Floating glass pill, centred. On the left the seal: a small
-vermilion stamp that shows the tategaki label of the section in view (茂住 at
-the top of the home page, 翻訳, 自己紹介, 連絡; on the AI Translate page 翻訳,
-導入, 本音, 機能, 鍵, 質問; 声 or 電報, then 導入, 更新, 質問 on the platform pages) and stamps itself again on every change. The
-current link sits in a drop of accent that stretches from link to link: the
-edge in front runs ahead, the one behind catches up. Link labels roll up on
-hover, the round buttons lean a little toward the pointer. No progress line.
-Hides on scroll down, returns on scroll up. Phone: seal, theme, language,
-menu; the menu is full screen with the same links, each with its kanji, and
-buttons for theme and language. No clock in the menu.
+**Nav pill.** Floating glass pill, centred. On the left the seal shows the kanji
+of the section in view, taken from `data-seal` on the section, and stamps itself
+again on every change: 茂住, 作品, 自己紹介, 連絡 on the home page; 翻訳, 導入,
+本音, 機能, 鍵, 質問 on translate.zolatau.com; 声 or 電報, then 導入, 更新, 質問
+on the platform pages; 連絡 at the footer everywhere. The current link sits in
+a drop of glass that stretches from link to link. The bar hides after a clear
+scroll down and comes back on a small scroll up. Phone: seal, theme, language,
+menu; the menu is full screen with the same links, each with its kanji.
 
-**Rail (`[data-rail]`).** Native horizontal scroller: `overflow-x: auto`,
-`scroll-snap-type: x mandatory`, `overscroll-behavior-x: contain`, scroll
-padding equal to the page gutter so the first card lines up with the text,
-cards run off the far edge. It never handles the wheel, so a vertical wheel
-always scrolls the page. Sideways by touch, trackpad, Shift and wheel, the
-arrow buttons, the arrow keys, Home and End on the focused track, and mouse
-drag (snaps to the nearest card on release, a drag never counts as a click).
-Real ends: the buttons disable at each end, a counter and a progress bar say
-where you are. Works right to left.
+**Home.** The hero: a chip with the news, the name (the first name changes
+script inside the width of the surname), one line about AI Translate, and the
+time in Belarus with a dot that turns yellow from 23:00 to 7:00. Then AI
+Translate: the lead, a link to the plugin's page and the demo, where your
+message is typed in the reader's language and goes out in a friend's (Japanese,
+English, Korean, German; the reader's own gives its place to Russian), in the
+same style. Under it "Where it works": Discord and Telegram as two squares,
+Telegram Desktop (in development) and Instagram (planned) stacked beside them,
+the four together one rectangle. Then About: the photo cut out in a glass
+frame with the seal, the bio, three facts and my languages.
 
-**River.** Lines of greetings and of the owner's name in many scripts, outlined
-in `--line`, drifting in opposite directions behind the hero. Decorative,
-`aria-hidden`.
+**Footer.** Every page except the 404. "Feedback" with the Discord server and
+Telegram as large links; a glass panel with Projects (AI Translate, the source
+code, Privacy) and Site (theme, language, back to top). Under it the wordmark
+ZOLATAU, the cat sitting on its T, and a line with the copyright and the seal.
 
-**Footer.** Every page except the 404. An endless band of the name in several
-scripts (ZOLATAU, ИВАН, イヴァン, IVAN, 이반) under a ruled horizon line: a solid
-line with ticks every 24 px and taller ones every 240 px, moving with the band.
-The cat walks on that line, so it always has ground under its feet: hover
-pauses band and cat, a click makes the cat hop and meow. Below it four
-columns: "Write to me", Contact (Discord, Telegram, GitHub), Projects (a card
-for AI Translate that opens the platform chooser, and the source code), Site
-(theme, language, back to top). Then a line with the copyright and a small
-seal. The Minsk clock lives only at the bottom of the home hero.
+**Privacy.** A `<dialog>` on every page with a footer, opened from Privacy and
+by `#privacy` in the address. What the plugin stores, what it sends where,
+what each provider does with requests (with links to their documents, as of
+the date at the top), what can reach me, updates, removal. The names of the
+plugin's settings are quoted exactly as the plugin shows them in each language.
 
-**Platform chooser.** One `<dialog>` per page, opened by every `[data-pick]`
-button (Install in the AI Translate section and in the hero of
-translate.zolatau.com, the AI Translate card in the footer). Two options, Discord and Telegram, going to zolatau.com/discord and
-zolatau.com/telegram. Focus moves to the first option and back to the button
-on close; Tab goes round inside; Escape, the close button and a click on the
-dimmed page outside close it. Works by touch and right to left.
+**Platform chooser.** A `<dialog>` with Discord and Telegram, opened by every
+`[data-pick]` button (the Install button of translate.zolatau.com). Focus moves
+to the first option and back on close; Tab goes round inside; Escape and a
+click outside close it.
 
-**Cat.** The walking cat of the loader and the footer, the sitting cat of the
-404. White fur in both themes; in light it gets an ink outline through
-`--cat-outline`. Eyes follow the pointer where it sits.
+**Rail (`[data-rail]`).** Native horizontal scroller with snap, buttons, keys,
+a counter, a progress bar and mouse drag. A vertical wheel always scrolls the
+page. Works right to left.
 
-**Loader.** Only on the first visit in a tab. The cat walks the progress line,
-then the screen splits along it. About 2 s to a ready page.
+**Cat.** White in both themes, with oval pupils that follow the pointer. A tap
+plays a different move each time (hop, wiggle, stretch, bounce, spin, shake,
+none repeating until all have played) and the meow is in the reader's language
+first, then in others.
 
-## The plugin's pages (phase 2)
+## The plugin's pages
 
-**translate.zolatau.com** speaks of both platforms: the hero, then "Where do
-you chat?" (導入, `#install`), two large cards that lead to the platform pages,
-vermilion for Discord and gold for Telegram (`#telegram`), each with its kanji
-drawn in outline. Then what the plugin does, providers and the general
-questions. The nav links straight to the two pages.
-
-**zolatau.com/discord** and **zolatau.com/telegram**: same foundation, nav,
-footer and chooser. Each page has its own tint inside the Sumi palette:
-Discord keeps the vermilion, Telegram takes the gold (`.plat--telegram`
-redefines the `--acc` tokens; dark text on gold in the dark theme, white on
-the deep gold in light). The marks of AI Translate and of the site stay
-vermilion everywhere. Never the services' own colours or logos as identity.
-
-- Hero: "AI Translate" above the platform name in display type with an accent
-  full stop, and a giant outlined kanji drifting behind (声 for Discord, 電報
-  for Telegram; the seal in the bar starts with it). On the right a still
-  scene that comes in line by line: the installer in a terminal for Discord;
-  Telegram Web with a message going out and a reply translated, in the page
-  language, for Telegram. At rest all of it is there.
-- Install (導入): the steps on a rail, one numbered card each, wide cards for
-  the ones with a command or a button. Discord has the system tabs above the
-  rail, opened for the visitor's system. On a phone the cards keep their own
-  height.
-- Good to know (更新): updates, removal, where the key lives.
-- Questions on the Discord page; then two cards: the other platform in its
-  own tint, and the plugin's main page.
+translate.zolatau.com, zolatau.com/discord and zolatau.com/telegram stand in the
+same world, with the same bar, footer and privacy dialog. Their panels (feature
+tiles, step cards, the comparison, the providers table, the cards under "Good
+to know") are frosted glass like the tiles on the home page, so the stars never
+show through text. The hero of a platform page keeps its kanji drawn in a
+quiet outline behind the scene.
