@@ -10,7 +10,10 @@ that world or on frosted glass; there are no boxes for their own sake.
 
 Dela Gothic One for display, Onest for text (IBM Plex Sans for Arabic, Thai
 and Korean, Zen Kaku Gothic New for Japanese), Martian Mono for small labels.
-The 茂住 seal, the kanji in the menu and the white cat carry the character.
+Each script of the text is a family of its own (`ZL Text`, `ZL Text Japanese`,
+`ZL Text Arabic`, …), so no face can take a weight away from Onest, and
+Onest's quotation marks come from a copy with tighter sides. The 茂住 seal, the
+kanji in the menu and the white cat carry the character.
 
 ## Rules
 

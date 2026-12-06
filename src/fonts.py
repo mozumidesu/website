@@ -88,27 +88,51 @@ face('ZL Display', 'dela-ja-decor.woff2', 400, urange_of(got))
 got = subset(dsrc, full_chars, 'dela-ja.woff2')
 face('ZL Display', 'dela-ja.woff2', 400, urange_of(got))
 
-# text: Onest for Latin, Cyrillic and Vietnamese, at any weight; IBM Plex Sans for Arabic, Thai and Korean;
-# Zen Kaku Gothic New for Japanese. "ZL Text Latin" leaves Japanese out, so Chinese takes the system's Chinese face
-for fam in ['ZL Text', 'ZL Text Latin']:
-    for s in ['cyrillic', 'vietnamese', 'latin-ext', 'latin']:  # latin last: it wins the codepoints latin-ext also claims
-        fn = copy(onest, f'onest-{s}-wght-normal.woff2', f'onest-{s}.woff2')
-        face(fam, fn, '100 900', rng('onest', s))
-    for w in (400, 500, 700):
-        fn = copy(plexar, f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2', f'plexar-arabic-{w}.woff2')
-        face(fam, fn, w, rng('ibm-plex-sans-arabic', 'arabic'))
-        fn = copy(plexth, f'ibm-plex-sans-thai-thai-{w}-normal.woff2', f'plexth-thai-{w}.woff2')
-        face(fam, fn, w, rng('ibm-plex-sans-thai', 'thai'))
-        if fam == 'ZL Text':
-            got = subset(plexkr / f'ibm-plex-sans-kr-korean-{w}-normal.woff2', korean_chars, f'plexkr-korean-{w}.woff2')
-            face(fam, f'plexkr-korean-{w}.woff2', w, urange_of(got))
+# text: one family per script. Faces of one family that differ in weight are matched as separate groups, so the
+# Arabic, Thai and Korean faces at exactly 400, 500 and 700 took those weights away from the variable Onest face
+# beside them, and Latin text fell to the system's Chinese font, whose quotation marks are full-width. Every family
+# below has the same weights in all of its faces; the stack in 10-base.css names them in order
+for s in ['cyrillic', 'vietnamese', 'latin-ext', 'latin']:  # latin last: it wins the codepoints latin-ext also claims
+    fn = copy(onest, f'onest-{s}-wght-normal.woff2', f'onest-{s}.woff2')
+    face('ZL Text', fn, '100 900', rng('onest', s))
+
+# Onest's quotation marks carry 0.07 em of space on each side, so “a word” reads loosely. A small copy of just
+# those marks, with the space cut to 0.02 em, is declared after the Latin face and wins them; the shapes and the
+# weight axis stay as they are
+def tight_quotes(src, dst, side=20):
+    subprocess.run(['pyftsubset', str(src), '--unicodes=U+2018-201F', '--flavor=woff2', f'--output-file={OUT / dst}',
+                    '--layout-features=', '--no-hinting'], check=True)
+    font = TTFont(OUT / dst)
+    glyf, hmtx = font['glyf'], font['hmtx']
+    for cp, name in font.getBestCmap().items():
+        g = glyf[name]
+        if g.isComposite() or not g.numberOfContours:
+            continue
+        g.recalcBounds(glyf)
+        g.coordinates.translate((side - g.xMin, 0))
+        g.recalcBounds(glyf)
+        hmtx[name] = (g.xMax + side, side)
+    font.flavor = 'woff2'
+    font.save(OUT / dst)
+    return set(chr(c) for c in font.getBestCmap())
+got = tight_quotes(onest / 'onest-latin-wght-normal.woff2', 'onest-quotes.woff2')
+face('ZL Text', 'onest-quotes.woff2', '100 900', urange_of(got))
+
+for w in (400, 500, 700):
+    fn = copy(plexar, f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2', f'plexar-arabic-{w}.woff2')
+    face('ZL Text Arabic', fn, w, rng('ibm-plex-sans-arabic', 'arabic'))
+    fn = copy(plexth, f'ibm-plex-sans-thai-thai-{w}-normal.woff2', f'plexth-thai-{w}.woff2')
+    face('ZL Text Thai', fn, w, rng('ibm-plex-sans-thai', 'thai'))
+    got = subset(plexkr / f'ibm-plex-sans-kr-korean-{w}-normal.woff2', korean_chars, f'plexkr-korean-{w}.woff2')
+    face('ZL Text Korean', f'plexkr-korean-{w}.woff2', w, urange_of(got))
+# Japanese: Zen Kaku Gothic New; Chinese pages leave this family out and take the system's Chinese face
 zen_decor = set('翻訳自己紹介連絡本音機能鍵導入質問電報助')
 got = subset(zen / 'zen-kaku-gothic-new-japanese-700-normal.woff2', zen_decor, 'zen-ja-decor-700.woff2')
-face('ZL Text', 'zen-ja-decor-700.woff2', 700, urange_of(got))
+face('ZL Text Japanese', 'zen-ja-decor-700.woff2', 700, urange_of(got))
 for w in (400, 700):
     chars = (used | kana) - (zen_decor if w == 700 else set())
     got = subset(zen / f'zen-kaku-gothic-new-japanese-{w}-normal.woff2', chars, f'zen-ja-{w}.woff2')
-    face('ZL Text', f'zen-ja-{w}.woff2', w, urange_of(got))
+    face('ZL Text Japanese', f'zen-ja-{w}.woff2', w, urange_of(got))
 
 
 # mono: Martian Mono, variable weight and width

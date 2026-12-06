@@ -54,7 +54,8 @@
   --pb-fill: var(--glass-hi);
 
   --font-display: "ZL Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-text: "ZL Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* one family per script, each with the same weights in all its faces (see src/fonts.py) */
+  --font-text: "ZL Text", "ZL Text Japanese", "ZL Text Arabic", "ZL Text Thai", "ZL Text Korean", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "ZL Mono", "ZL Text", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
   --fs-xs: 12px;
@@ -96,7 +97,7 @@
 
 html[lang="zh"] {
   --font-display: "ZL Display Latin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-text: "ZL Text Latin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-text: "ZL Text", "ZL Text Arabic", "ZL Text Thai", "ZL Text Korean", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 }
 html[lang="zh"] :is(h1, h2, h3, .display) { font-weight: 800; }
 html[lang="ar"], html[lang="th"] { --fs-m: 17px; }
