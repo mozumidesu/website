@@ -119,7 +119,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
     <header class="legal__head" id="top">
       <p class="kick">AI Translate</p>
       <h1 data-i18n="foot.privacy">Privacy</h1>
-      <p class="legal__date" data-i18n="priv.date">Updated 5 December 2026</p>
+      <p class="legal__date" data-i18n="priv.date">Updated 6 December 2026</p>
       <p class="legal__lead" data-i18n="priv.lead">Here is a detailed account of what AI Translate does with your messages and data: what is stored on your device, what is sent where when you translate, and what of it can reach me. It covers both versions of the plugin, for Discord and for Telegram.</p>
     </header>
     <div class="legal__body">
@@ -145,9 +145,9 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
         </section>
         <section id="device" aria-labelledby="device-h">
           <h2 id="device-h" data-i18n="priv.h2">What is stored on your device</h2>
-          <p data-i18n="priv.p2">The plugin's settings, API keys, the list of chats with auto-translation and “Translation exceptions” are stored only on your side. In the Discord app they are kept with the rest of Vencord's settings on your computer, and in a browser in the storage of the discord.com site. AI Translate for Telegram keeps all of this in the storage of your userscript manager.</p>
+          <p data-i18n="priv.p2">The plugin's settings, API keys, the list of chats with auto-translation and “Translation exceptions” are stored only on your side. In the Discord app the settings are kept with the rest of Vencord's settings on your computer, and the keys in a file of their own in Discord's data folder. In a browser the settings are in the storage of the discord.com site, and the keys there too, but in a storage of their own, apart from Vencord's settings. AI Translate for Telegram keeps all of this in the storage of your userscript manager.</p>
           <p data-i18n="priv.p3">The same place holds the last 50 AI Learn corrections, if you turned that feature on, and “Logs”: the last 200 events, which help to work out what went wrong. The key is never written to the logs, and anything that looks like a key is hidden in them. The logs are not sent anywhere: only you see them, and they can reach someone else only if you copy or save them yourself.</p>
-          <p data-i18n="priv.p4">In Discord the key is stored the same way as Vencord's other settings, so other code running in the same Discord window, such as other plugins, can read it. Install only plugins you trust. If the key may have fallen into the wrong hands, you can revoke it in your provider's dashboard at any time and create a new one.</p>
+          <p data-i18n="priv.p4">In the Discord app the key is kept by Discord's background process, encrypted by your system wherever it offers encryption, and is never handed back to the Discord window: other code running there, such as other plugins, cannot read it, and the settings show only its last four characters. A saved key is only ever sent to the provider it was saved for. Another plugin could still have a translation made with your key, but it cannot see the key. In a browser there is no such process, so code running on the discord.com page can still read the key. Install only plugins you trust. If the key may have fallen into the wrong hands, you can revoke it in your provider's dashboard at any time and create a new one.</p>
         </section>
         <section id="sent" aria-labelledby="sent-h">
           <h2 id="sent-h" data-i18n="priv.h3">What goes to the AI provider</h2>
@@ -211,7 +211,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
         </section>
         <section id="removal" aria-labelledby="removal-h">
           <h2 id="removal-h" data-i18n="priv.h8">How to remove everything</h2>
-          <p data-i18n="priv.p14">Auto-translation is turned on for each chat separately and turned off the same way. You can delete or replace the key in the settings and switch providers at any time. If you uninstall the plugin, its settings, key included, may stay in the storage of Vencord or the userscript manager, so erase the key in the settings before uninstalling, and to be completely sure, revoke it in your provider's dashboard.</p>
+          <p data-i18n="priv.p14">Auto-translation is turned on for each chat separately and turned off the same way. You can delete or replace the key in the settings and switch providers at any time. If you uninstall the plugin, its settings, key included, may stay in the storage of Vencord or the userscript manager, in Discord's data folder or in the storage of the discord.com site, so erase the key in the settings before uninstalling, and to be completely sure, revoke it in your provider's dashboard.</p>
         </section>
         <section id="source" aria-labelledby="source-h">
           <h2 id="source-h" data-i18n="priv.h9">Open source</h2>
