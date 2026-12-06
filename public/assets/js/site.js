@@ -179,26 +179,36 @@
   const world = (() => {
     const el = $(".world"), base = new URL("../img/world/", SELF.src).href;
     const SIZES = { far: [3200, 1600], mid: [3200, 1600], near: [3200, 1600], bird: [2400, 1200] };
+    const PAINTS = !!(window.PerformanceObserver && PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.includes("paint"));
     /* a picture is shown only once it has arrived: the current theme's first, then the other theme's as soon as those are
-       in, so a change of theme finds its dunes already there */
-    const load = cls => $$(`img.${cls}[data-src]`).forEach(img => {
+       in, so a change of theme finds its dunes already there. One that is already in the cache (every page after the
+       first, a reload, a tab the browser brings back) is there from the first frame: decoded before that frame is drawn
+       and without the fade, so the light low sky never flashes where the dunes will be. The other theme's, out of sight,
+       are decoded off the main thread and before the sky turns (see `ready`) */
+    const load = (cls, shown) => $$(`img.${cls}[data-src]`).forEach(img => {
       const n = img.dataset.src, kind = n.split("-")[0], [a, b] = SIZES[kind];
+      img.decoding = shown ? "sync" : "async";
       img.sizes = kind === "bird" ? "100vw" : "(orientation: portrait) 170vh, 110vw";
       img.srcset = `${base}${n}-${b}.webp ${b}w, ${base}${n}-${a}.webp ${a}w`;
-      img.decoding = "async";
       img.removeAttribute("data-src");
-      const show = () => img.classList.add("is-in");
-      if (img.complete && img.naturalWidth) show(); else img.addEventListener("load", show, { once: true });
+      if (img.complete && img.naturalWidth) return img.classList.add("is-in", ...(shown ? ["is-now"] : []));
+      /* one that comes from the disk a moment later, still before the page's first frame, is there at once too */
+      img.addEventListener("load", () => {
+        const early = shown && PAINTS && !performance.getEntriesByType("paint").length;
+        img.decoding = early ? "sync" : "async";
+        img.classList.add(...(early ? ["is-in", "is-now"] : ["is-in"]));
+      }, { once: true });
     });
-    /* resolves when every dune of a theme has arrived or failed, or after `most` milliseconds */
+    /* resolves when every dune of a theme has arrived and been decoded, or failed, or after `most` milliseconds */
     const arrived = img => new Promise(r => {
-      if (img.complete && img.naturalWidth && !img.dataset.src) return r();
-      img.addEventListener("load", r, { once: true });
+      const done = () => (img.decode ? img.decode().then(r, r) : r());
+      if (img.complete && img.naturalWidth && !img.dataset.src) return done();
+      img.addEventListener("load", done, { once: true });
       img.addEventListener("error", r, { once: true });
     });
     const ready = (cls, most) => Promise.race([Promise.all($$(`.dune img.${cls}`).map(arrived)), sleep(most)]);
     const now = theme.get() === "dark" ? "n" : "d", other = now === "n" ? "d" : "n";
-    load(now);
+    load(now, true);
     if (!FIXED_DARK) ready(now, 4000).then(() => setTimeout(() => load(other), 300));
     if (!el) return { load, ready };
 

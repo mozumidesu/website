@@ -161,6 +161,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .dune img, .view img { visibility: hidden; }
 .dune img.is-in, .view img.is-in { visibility: visible; animation: img-in .9s var(--ease); }
 @keyframes img-in { from { opacity: 0; } }
+.dune img.is-now, .view img.is-now { animation: none; }
 /* the page lets clicks through its empty space, so the sun and the moon can be pressed */
 main, .foot { position: relative; z-index: 2; }
 main { pointer-events: none; }

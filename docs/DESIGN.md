@@ -83,6 +83,10 @@ Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
 - **Hover** (`.pb`): the pointer-origin fill grows in .45 s on a small button
   and up to .9 s on a full row. On a touch screen it answers a tap only, never
   a scroll.
+- **The world's pictures** fade in only when they arrive late, on a first
+  visit. From the cache (every page after the first, a reload, a tab the
+  browser brings back) they are there in the first frame, decoded before it is
+  drawn, so the light low sky never flashes where the dunes will be.
 - **Entrances**: blocks come in from a blur (`.rv`), the hero in a short
   sequence (`.as`). Under 1 s each.
 - **The first name** changes script every 2.8 s while on screen: the old
