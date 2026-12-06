@@ -1,5 +1,6 @@
 // translate.zolatau.com is served from public/translate/, everything else from public/.
 // zolatau.com/discord and zolatau.com/telegram are public/discord/ and public/telegram/.
+// translate.zolatau.com/privacy is public/translate/privacy/.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -20,6 +21,7 @@ export default {
     const onTranslate = host.startsWith("translate.");
     const ours = host === "zolatau.com" || host.endsWith(".zolatau.com");
     const inTranslateDir = url.pathname === "/translate" || url.pathname.startsWith("/translate/");
+    const privacy = /^\/privacy(\/|\/index\.html)?$/.test(url.pathname);
 
     // The install pages of the two platforms live on zolatau.com.
     const platform = url.pathname.match(/^\/(discord|telegram)(\/.*)?$/);
@@ -35,6 +37,12 @@ export default {
       if (url.pathname === "/" || url.pathname === "/index.html") {
         return env.ASSETS.fetch(new Request(new URL("/translate/", url), request));
       }
+      // The plugin's privacy page, at the address its links use.
+      if (privacy) {
+        return env.ASSETS.fetch(new Request(new URL("/translate/privacy/", url), request));
+      }
+    } else if (ours && privacy) {
+      return Response.redirect("https://translate.zolatau.com/privacy" + url.search, 301);
     } else if (ours && inTranslateDir) {
       url.hostname = "translate.zolatau.com";
       url.pathname = url.pathname.replace(/^\/translate/, "") || "/";

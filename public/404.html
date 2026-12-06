@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-zl-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0814">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCMjc0RkYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzhCMkJGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZFMDBENiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMzAiIGZpbGw9InVybCgjZykiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNi43IDg4KSBzY2FsZSguMDc3MSAtLjA3NzEpIiBkPSJNNjY2IDIwNVE2OTYgMjA2IDczNi4wIDIwOC4wUTc3NiAyMTAgODI1IDIxMVE4MTggMTY0IDgxNi41IDExNy4wUTgxNSA3MCA4MTUgMEg0OFYyMjNRMTAzIDI1NCAxNjguMCAyOTkuNVEyMzMgMzQ1IDMzNiA0MTlRNDMyIDQ4OSA0NzUgNTE5UTM5NiA1MTggMTU4IDUwOFE3NiA1MDQgNDggNTAzUTQ4IDU3NyA0Ni41IDYyNy4wUTQ1IDY3NyA0MCA3MjZIODE1VjUwMlE3NjIgNDY3IDYxOSAzNjZRNDU5IDI1MiAzNzIgMTk3UTQyOSAxOTggNjY2IDIwNVoiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4=">
-<style>html{background:#0B0814}html[data-theme="light"]{background:#ECEBF8}html.loading{background:#27222F}</style>
+<style>html{background:#0B0814}</style>
 <link rel="preload" href="/assets/fonts/dela-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
@@ -15,13 +15,13 @@
 <script>
 (function(){var d=document.documentElement,L=["de","en","es","fr","id","pt","ro","ru","uk","tr","vi","ar","th","ja","ko","zh"];
 function g(k){var m=document.cookie.match(new RegExp("(?:^|; )zl-"+k+"=([^;]*)"));if(m)return decodeURIComponent(m[1]);try{return localStorage.getItem("zl-"+k)}catch(e){return null}}
-var q=new URLSearchParams(location.search),qt=q.get("theme"),ql=q.get("lang"),t=g("theme"),l=g("lang");if(qt==="light"||qt==="dark"){t=qt;try{localStorage.setItem("zl-theme",qt)}catch(e){}}if(L.indexOf(ql)>=0){l=ql;try{localStorage.setItem("zl-lang",ql)}catch(e){}}if(qt||ql){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}d.setAttribute("data-theme",t==="light"?"light":"dark");
+var q=new URLSearchParams(location.search),qt=q.get("theme"),ql=q.get("lang"),t=g("theme"),l=g("lang");if(qt==="light"||qt==="dark"){t=qt;try{localStorage.setItem("zl-theme",qt)}catch(e){}}if(L.indexOf(ql)>=0){l=ql;try{localStorage.setItem("zl-lang",ql)}catch(e){}}if(qt||ql){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}d.setAttribute("data-zl-theme","dark");
 if(L.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language||"en"];for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split("-")[0];if(L.indexOf(b)>=0){l=b;break}}}
 d.lang=l;d.dir=l==="ar"?"rtl":"ltr";
 var w=false;
 d.className+=" js no-anim"+(l!=="en"?" i18n-wait":"")+(w?" loading":"");
 setTimeout(function(){d.classList.remove("i18n-wait")},2500);if(w)setTimeout(function(){d.classList.remove("loading")},6000);
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#ECEBF8":"#0B0814";})();
+})();
 </script>
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -49,9 +49,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
 <header class="nav">
   <nav class="nav__pill glass" aria-label="Main" data-i18n-attr="aria-label:nav.label">
     <a class="nav__mark" data-link="home" href="https://zolatau.com/" aria-label="Ivan Zolatau"><span class="stamp" aria-hidden="true"><b class="is-2">茂住</b></span></a>
-    <button class="nav__btn pb" type="button" data-theme-toggle aria-label="Switch to light theme" style="--d:.1s">
-      <span class="theme-ico"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span>
-    </button>
     <div class="lang" style="--d:.15s">
       <button class="nav__btn nav__lang pb" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" data-i18n-attr="aria-label:lang.label">
         <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-lang-code>EN</span>

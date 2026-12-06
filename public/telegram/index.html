@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-zl-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,7 +19,7 @@
 <link rel="icon" href="../assets/img/favicon-translate.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-translate-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon-translate.png">
-<style>html{background:#0B0814}html[data-theme="light"]{background:#ECEBF8}html.loading{background:#27222F}</style>
+<style>html{background:#0B0814}html[data-zl-theme="light"]{background:#ECEBF8}html.loading{background:#27222F}</style>
 <link rel="preload" href="../assets/fonts/dela-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -27,7 +27,7 @@
 <script>
 (function(){var d=document.documentElement,L=["de","en","es","fr","id","pt","ro","ru","uk","tr","vi","ar","th","ja","ko","zh"];
 function g(k){var m=document.cookie.match(new RegExp("(?:^|; )zl-"+k+"=([^;]*)"));if(m)return decodeURIComponent(m[1]);try{return localStorage.getItem("zl-"+k)}catch(e){return null}}
-var q=new URLSearchParams(location.search),qt=q.get("theme"),ql=q.get("lang"),t=g("theme"),l=g("lang");if(qt==="light"||qt==="dark"){t=qt;try{localStorage.setItem("zl-theme",qt)}catch(e){}}if(L.indexOf(ql)>=0){l=ql;try{localStorage.setItem("zl-lang",ql)}catch(e){}}if(qt||ql){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}d.setAttribute("data-theme",t==="light"?"light":"dark");
+var q=new URLSearchParams(location.search),qt=q.get("theme"),ql=q.get("lang"),t=g("theme"),l=g("lang");if(qt==="light"||qt==="dark"){t=qt;try{localStorage.setItem("zl-theme",qt)}catch(e){}}if(L.indexOf(ql)>=0){l=ql;try{localStorage.setItem("zl-lang",ql)}catch(e){}}if(qt||ql){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}d.setAttribute("data-zl-theme",t==="light"?"light":"dark");
 if(L.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language||"en"];for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split("-")[0];if(L.indexOf(b)>=0){l=b;break}}}
 d.lang=l;d.dir=l==="ar"?"rtl":"ltr";
 var s=/(?:^|; )zl-seen=/.test(document.cookie);try{s=s||!!sessionStorage.getItem("zl-seen")}catch(e){}var w=!s&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,6 +36,7 @@ setTimeout(function(){d.classList.remove("i18n-wait")},2500);if(w)setTimeout(fun
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#ECEBF8":"#0B0814";})();
 </script>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/demo.js" defer></script>
 </head>
 
 <body data-page="telegram">
@@ -75,13 +76,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
   <div class="dune" data-layer="near"><img class="d" alt="" data-src="near-day"><img class="n" alt="" data-src="near-night"></div>
 </div>
 <div class="ld" aria-hidden="true">
-  <div class="ld__row"><span class="stamp"><b class="is-2">電報</b></span><p class="ld__word">AI Translate</p></div>
+  <div class="ld__row"><span class="app-mark ld__icon"><svg aria-hidden="true"><use href="#i-translate"/></svg></span><p class="ld__word">AI Translate</p></div>
   <p class="ld__foot mono">zolatau.com/telegram</p>
 </div>
 
 <header class="nav">
   <nav class="nav__pill glass" aria-label="Main" data-i18n-attr="aria-label:nav.label">
-    <a class="nav__mark" href="#top" aria-label="AI Translate"><span class="stamp" data-stamp aria-hidden="true"><b class="is-2">電報</b></span></a>
+    <a class="nav__mark" data-link="translate" href="https://translate.zolatau.com/" aria-label="AI Translate"><span class="app-mark" aria-hidden="true"><svg><use href="#i-translate"/></svg></span></a>
     <div class="nav__links" style="--d:.05s">
       <span class="nav__blob" aria-hidden="true"></span>
       <a href="#install"><span data-i18n="nav.install">Install</span></a>
@@ -89,7 +90,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
       <a data-link="discord" href="https://zolatau.com/discord/"><span>Discord</span></a>
     </div>
     <span class="nav__sep" style="--d:.1s"></span>
-    <a class="nav__btn nav__home pb" data-link="home" href="https://zolatau.com/" aria-label="Ivan Zolatau" style="--d:.12s"><span class="app-mark"><svg aria-hidden="true"><use href="#i-z"/></svg></span></a>
     <button class="nav__btn pb" type="button" data-theme-toggle aria-label="Switch to light theme" style="--d:.15s">
       <span class="theme-ico"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span>
     </button>
@@ -120,7 +120,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
 </div>
 
 <main id="main">
-  <section class="phero" id="top" aria-labelledby="p-title" data-seal="電報">
+  <section class="phero" id="top" aria-labelledby="p-title">
     <p class="phero__kanji" aria-hidden="true">電報</p>
     <div class="wrap phero__grid">
       <div class="phero__copy">
@@ -136,19 +136,20 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
           <li class="chip" data-i18n="tr.tgChipBrowser">Desktop browser</li>
         </ul>
       </div>
-      <div class="phero__art" data-in style="--in:2" aria-hidden="true">
-        <div class="webwin">
-          <div class="webwin__bar"><i></i><i></i><i></i><span class="webwin__url mono">web.telegram.org</span><span class="webwin__us"><svg class="i"><use href="#i-translate"/></svg></span></div>
-          <div class="webwin__chat">
-            <p class="bub bub--me"><span data-ex="outTgt">見て、もう日本語でニュース読んでる</span><small data-ex="outSrc">look, i'm already reading the news in japanese</small></p>
-            <p class="bub bub--them"><span data-ex="inSrc">すごい、覚えるの早いね</span><small class="bub__tr"><b data-ex="trFrom">Translated from Japanese</b><span data-ex="inTgt">wow, you learn fast</span></small></p>
+      <div class="phero__art" data-in style="--in:2">
+        <div class="demo" data-dm>
+          <div class="demo__langs" role="group" aria-label="The language your friend writes in" data-i18n-attr="aria-label:home.dmGroup"><button type="button" data-l="ja" lang="ja" aria-pressed="true">日本語</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button><button type="button" data-l="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" data-l="de" lang="de" aria-pressed="false">Deutsch</button></div>
+          <div class="demo__flow">
+            <p class="dm dm--you"><small data-i18n="home.dmYou">you write</small><span class="dm__txt"><span class="dm__size" aria-hidden="true" data-size-src></span><span data-src dir="auto" lang="en">haha yeah, let's call tomorrow :)</span></span></p>
+            <p class="dm dm--out"><small data-out-label>goes out in Japanese</small><span class="dm__txt"><span class="dm__size" aria-hidden="true" data-size-out></span><span data-out dir="auto" lang="ja">あはは、うん、明日通話しよ :)</span></span></p>
           </div>
+          <p class="demo__note" data-i18n="tr.whyAiNote">Sounds the way you write</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section pinst" id="install" aria-labelledby="i-title" data-seal="導入">
+  <section class="section pinst" id="install" aria-labelledby="i-title">
     <div class="wrap">
       <div class="section__head">
         <div>
@@ -156,26 +157,17 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
         </div>
       </div>
     </div>
-      <div class="rail prail" data-rail>
-        <div class="rail__head">
-          <p class="rail__title" aria-hidden="true">web.telegram.org</p>
-          <div class="rail__ctl">
-            <button class="rail__btn pb" type="button" data-prev aria-label="Previous" data-i18n-attr="aria-label:rail.prev"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
-            <span class="rail__count" data-count aria-hidden="true">01 / 04</span>
-            <button class="rail__btn pb" type="button" data-next aria-label="Next" data-i18n-attr="aria-label:rail.next"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
-          </div>
-        </div>
-        <ol class="rail__track" tabindex="0" aria-labelledby="i-title">
+    <div class="ppanel ppanel--solo wrap">
+      <ol class="psteps" aria-labelledby="i-title">
         <li class="scard"><span class="scard__n" aria-hidden="true">01</span><p data-i18n="tr.tgS1">In a desktop browser, install Tampermonkey or another userscript manager.</p></li>
         <li class="scard scard--wide"><span class="scard__n" aria-hidden="true">02</span><p data-i18n="tr.tgS2">Open the script, and your userscript manager offers to install it.</p><p class="tg__links"><a class="btn btn--acc btn--sm" href="https://github.com/mozumidesu/ai-translate-telegram/raw/main/dist/ai-translate.user.js" data-i18n="tr.s2browserGet">Install the userscript</a><a class="btn btn--ghost btn--sm" href="https://github.com/mozumidesu/ai-translate-telegram" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span data-i18n="tr.hSource">Source code</span></a></p></li>
         <li class="scard"><span class="scard__n" aria-hidden="true">03</span><p data-i18n="tr.tgS3">Open web.telegram.org and reload the page.</p></li>
         <li class="scard scard--wide"><span class="scard__n" aria-hidden="true">04</span><p data-i18n-html="tr.tgS4">Click the translate button in the chat bar, press <span class="path"><span>All plugin settings</span></span>, choose a provider and paste your key.</p><p class="note" data-i18n="tr.tgS4note">The first time the script reaches your provider, your userscript manager may ask whether it can. Allow that address.</p></li>
-        </ol>
-        <div class="rail__bar" aria-hidden="true"><i></i></div>
-      </div>
+      </ol>
+    </div>
   </section>
 
-  <section class="section pafter" id="after" aria-labelledby="after-title" data-seal="更新">
+  <section class="section pafter" id="after" aria-labelledby="after-title">
     <div class="wrap">
       <div class="section__head">
         <div>
@@ -211,7 +203,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
   </section>
 </main>
 
-<footer class="foot" id="contact" data-seal="連絡" aria-labelledby="foot-title">
+<footer class="foot" id="contact" aria-labelledby="foot-title">
   <div class="view" aria-hidden="true"><img class="d" alt="" data-src="bird-day"><img class="n" alt="" data-src="bird-night"></div>
   <div class="wrap foot__grid">
     <div class="foot__main">
@@ -227,7 +219,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
         <h3 id="f-proj" data-i18n="foot.projects">Projects</h3>
         <a class="pb" data-link="translate" href="https://translate.zolatau.com/">AI Translate<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
         <a class="pb" href="https://github.com/mozumidesu/ai-translate" target="_blank" rel="noopener"><span data-i18n="tr.hSource">Source code</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
-        <button class="pb" type="button" data-privacy aria-haspopup="dialog" aria-controls="privacy"><span data-i18n="foot.privacy">Privacy</span></button>
+        <a class="pb" data-link="privacy" href="https://translate.zolatau.com/privacy"><span data-i18n="foot.privacy">Privacy</span></a>
       </nav>
       <div class="foot__col">
         <h3 data-i18n="foot.site">Site</h3>
@@ -260,90 +252,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="lig
       </svg>
     </button>
   </div>
-  <div class="wrap foot__base"><span>© 2026 Ivan Zolatau</span><span class="stamp" aria-hidden="true"><b class="is-2">茂住</b></span></div>
+  <div class="wrap foot__base"><span>© 2026 Ivan Zolatau</span></div>
 </footer>
 
-<dialog class="privacy" id="privacy" aria-labelledby="privacy-title">
-  <div class="privacy__box">
-    <button class="privacy__close pb" type="button" data-privacy-close aria-label="Close" data-i18n-attr="aria-label:common.close" autofocus><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <p class="kick">AI Translate</p>
-    <h2 id="privacy-title" data-i18n="foot.privacy">Privacy</h2>
-    <p class="privacy__date" data-i18n="priv.date">Updated 5 December 2026</p>
-    <p class="privacy__lead" data-i18n="priv.lead">Here is a detailed account of what AI Translate does with your messages and data: what is stored on your device, what is sent where when you translate, and what of it can reach me. It covers both versions of the plugin, for Discord and for Telegram.</p>
-    <div class="privacy__doc">
-      <h3 data-i18n="priv.h1">How the plugin works</h3>
-      <p data-i18n="priv.p1">AI Translate has no server of its own for translations to pass through. The plugin works on your side: in the Discord app or in your browser. When a message needs translating, it sends the request itself to the AI provider you chose in the settings, using your own API key. So your messages, translations and key never pass through me, and I do not see them.</p>
-
-      <h3 data-i18n="priv.h2">What is stored on your device</h3>
-      <p data-i18n="priv.p2">The plugin's settings, API keys, the list of chats with auto-translation and «Translation exceptions» are stored only on your side. In the Discord app they are kept with the rest of Vencord's settings on your computer, and in a browser in the storage of the discord.com site. AI Translate for Telegram keeps all of this in the storage of your userscript manager.</p>
-      <p data-i18n="priv.p3">The same place holds the last 50 AI Learn corrections, if you turned that feature on, and «Logs»: the last 200 events, which help to work out what went wrong. The key is never written to the logs, and anything that looks like a key is hidden in them. The logs are not sent anywhere: only you see them, and they can reach someone else only if you copy or save them yourself.</p>
-      <p data-i18n="priv.p4">In Discord the key is stored the same way as Vencord's other settings, so other code running in the same Discord window, such as other plugins, can read it. Install only plugins you trust. If the key may have fallen into the wrong hands, you can revoke it in your provider's dashboard at any time and create a new one.</p>
-
-      <h3 data-i18n="priv.h3">What goes to the AI provider</h3>
-      <p data-i18n="priv.p5">The plugin sends a request only when there is something to translate: you send a message in a chat with auto-translation on, ask it to translate or explain someone else's message, or use AI Learn. The request contains:</p>
-      <ul>
-        <li data-i18n="priv.li1">the text of the message to translate or correct;</li>
-        <li data-i18n="priv.li2">instructions for the model: which language to translate into and how to keep the way you write;</li>
-        <li data-i18n="priv.li3">words from «Translation exceptions» and the names of people in the conversation, so that the model leaves them as they are;</li>
-        <li data-i18n="priv.li4">for someone else's message, the author's name as the chat shows it;</li>
-        <li data-i18n="priv.li5">«My grammatical gender», if you set it, so that words about you agree correctly in languages with grammatical gender;</li>
-        <li data-i18n="priv.li6">if «Use recent messages as context» is on, a few recent messages from the same chat with their authors' names: no more than three for your message and four for someone else's, only from the last 30 minutes, with links in them replaced by the note (link). The longer the message being translated, the fewer of them go along, and none are added to a message longer than 200 characters unless you ask to explain it.</li>
-      </ul>
-      <p data-i18n="priv.p6">In Discord, «Use recent messages as context» is on by default, and in Telegram it is off, because it sends other people's messages along with yours. You can turn it on or off in the plugin's settings at any time.</p>
-      <p data-i18n="priv.p7">The request goes from your device straight to the provider's address together with your key. In the Discord app it is sent by Discord's background process over the plugin's own connection, without Discord's cookies, and in a browser it is sent by the userscript manager. Like any server, the provider sees the IP address the request came from.</p>
-
-      <h3 data-i18n="priv.h4">What providers do with requests</h3>
-      <p data-i18n="priv.p8">From there the provider handles the request, and its own rules apply: its privacy policy and terms of use. You get the key from the provider yourself, and it is the provider that decides how long requests are kept and whether they may be used to improve models. Each provider has its own rules, and free and paid plans often differ.</p>
-      <p data-i18n="priv.p9">Below is a short summary of what the providers' documents say as of 5 December 2026. Providers change their rules, so the current version on their sites always applies.</p>
-      <dl class="privacy__provs">
-        <div>
-          <dt>Groq</dt>
-          <dd><p data-i18n="priv.groq">Does not keep requests by default. Logs with the text of requests may be kept for up to 30 days when a failure needs to be looked into or suspected abuse checked. This can be turned off under Data Controls, where you can also turn on zero data retention. Data is stored in the USA.</p>
-          <p class="privacy__links"><a href="https://groq.com/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lPolicy">Privacy policy</a><a href="https://groq.com/terms-of-use" target="_blank" rel="noopener" data-i18n="priv.lTerms">Terms of use</a><a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener" data-i18n="priv.lData">Your data</a></p></dd>
-        </div>
-        <div>
-          <dt>Google Gemini</dt>
-          <dd><p data-i18n="priv.gemini">On the free tier, Google uses the text you send and the responses to improve its products and machine learning technologies, and people who review quality may read them; before that the data is disconnected from your account and key. Google itself asks you not to send personal or confidential information on the free tier. On the paid tier, that is, in a Google Cloud project with billing turned on, requests are not used to improve products and are kept for a limited time to detect policy violations. Some countries have separate rules, described in Google's terms.</p>
-          <p class="privacy__links"><a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener" data-i18n="priv.lGemTerms">Gemini API terms</a><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-i18n="priv.lGooglePolicy">Google Privacy Policy</a></p></dd>
-        </div>
-        <div>
-          <dt>Z.ai GLM</dt>
-          <dd><p data-i18n="priv.glm">Z.ai promises API users not to use their data to develop its services without explicit consent. Under its data processing terms for the API, Z.ai does not store the text sent and received but processes it in real time. Data is processed mainly in Singapore.</p>
-          <p class="privacy__links"><a href="https://docs.z.ai/legal-agreement/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lZaiPolicy">Privacy policy and API terms</a><a href="https://docs.z.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener" data-i18n="priv.lTerms">Terms of use</a></p></dd>
-        </div>
-        <div>
-          <dt>Anthropic Claude</dt>
-          <dd><p data-i18n="priv.claude">Does not train models on API requests and deletes them automatically within 30 days. Only what Anthropic's systems flag as a usage policy violation, and what the law requires, is kept longer.</p>
-          <p class="privacy__links"><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener" data-i18n="priv.lPolicy">Privacy policy</a><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener" data-i18n="priv.lCommercial">Commercial terms</a><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener" data-i18n="priv.lRetention">How long data is kept</a></p></dd>
-        </div>
-        <div>
-          <dt data-i18n="priv.otherName">Other provider</dt>
-          <dd><p data-i18n="priv.other">Requests go to the address you entered yourself, and that service's rules apply to them. For example, OpenAI does not use API data for training unless you opted in, and keeps abuse monitoring logs for up to 30 days. OpenRouter does not store requests itself unless you turned that on in its settings, but it passes them to the provider of the chosen model, and some of those may use data for training, so choose models from providers that do not.</p>
-          <p class="privacy__links"><a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener" data-i18n="priv.lOaPolicy">OpenAI: privacy policy</a><a href="https://openai.com/policies/business-terms" target="_blank" rel="noopener" data-i18n="priv.lOaTerms">OpenAI: terms</a><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener" data-i18n="priv.lOaData">OpenAI: your data</a></p>
-          <p class="privacy__links"><a href="https://openrouter.ai/privacy" target="_blank" rel="noopener" data-i18n="priv.lOrPolicy">OpenRouter: privacy policy</a><a href="https://openrouter.ai/terms" target="_blank" rel="noopener" data-i18n="priv.lOrTerms">OpenRouter: terms</a></p></dd>
-        </div>
-      </dl>
-      <p data-i18n="priv.p10">If privacy matters to you, choose a paid plan or a provider that does not keep requests or learn from them. Do not translate through AI anything you would not trust to an outside service: passwords, card details, documents. And if you turn off «Use recent messages as context», neighbouring messages from the chat stop going to the provider along with the one being translated.</p>
-
-      <h3 data-i18n="priv.h5">The plugin does not learn from your messages</h3>
-      <p data-i18n="priv.p11">AI Translate itself does not train any models and does not collect your messages, translations or replies. AI Learn corrections also stay only with you: the plugin keeps the last 50 of them so you can look through them, and the «Clear» button in «Corrections» erases them.</p>
-
-      <h3 data-i18n="priv.h6">What can reach me</h3>
-      <p data-i18n="priv.p12">Only what you send yourself. The plugin's settings have a «Support and feedback» form. If you use it, I receive the subject and text of your message, your email address if you entered one, attached screenshots, the plugin's interface language and your Discord or Telegram name with its ID, so that I can reply. The Telegram version also sends the name of the web version, A or K, and the plugin's build number. The message passes through a small relay server and reaches me as a message in Discord. I use these messages only to reply and to fix bugs.</p>
-
-      <h3 data-i18n="priv.h7">Checking for updates</h3>
-      <p data-i18n="priv.p13">To offer new versions, AI Translate for Discord fetches a small file with the name of the latest build from builds.zolatau.com every two days, and downloads new versions from there as well. The copy in a browser is updated by the userscript manager from the same address, and AI Translate for Telegram updates from GitHub. These requests contain nothing about you, your chats or your key: the server sees only what any website sees, such as your IP address.</p>
-
-      <h3 data-i18n="priv.h8">How to remove everything</h3>
-      <p data-i18n="priv.p14">Auto-translation is turned on for each chat separately and turned off the same way. You can delete or replace the key in the settings and switch providers at any time. If you uninstall the plugin, its settings, key included, may stay in the storage of Vencord or the userscript manager, so erase the key in the settings before uninstalling, and to be completely sure, revoke it in your provider's dashboard.</p>
-
-      <h3 data-i18n="priv.h9">Open source</h3>
-      <p data-i18n-html="priv.p15">All of AI Translate's code is open, and anyone can check what it sends and where: <a href="https://github.com/mozumidesu/ai-translate" target="_blank" rel="noopener">AI Translate for Discord</a> and <a href="https://github.com/mozumidesu/ai-translate-telegram" target="_blank" rel="noopener">AI Translate for Telegram</a> on GitHub.</p>
-
-      <h3 data-i18n="priv.h10">If something changes</h3>
-      <p data-i18n-html="priv.p16">If the plugin starts handling data differently, I will update this text and the date at the top. You can ask about privacy on the <a href="https://discord.gg/HKRc9FfK43" target="_blank" rel="noopener">Discord server</a> or in <a href="https://t.me/mozumidesu" target="_blank" rel="noopener">Telegram</a>.</p>
-    </div>
-  </div>
-</dialog>
 </body>
 </html>

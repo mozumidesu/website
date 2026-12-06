@@ -184,24 +184,15 @@
 .tab[aria-selected="true"] { color: var(--on-acc); background: var(--acc); }
 .tab .i { font-size: 17px; }
 .panel { padding: clamp(20px, 3vw, 36px); }
-.steps { display: grid; gap: 22px; counter-reset: s; }
-.steps > li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
-.steps > li::before {
-  counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--acc-text); box-shadow: inset 0 0 0 1px var(--acc);
-}
-.steps > li > div { padding-top: 7px; min-width: 0; }
-.steps p + p, .steps p + .cmd, .steps .cmd + p { margin-top: 10px; }
-.steps .note { font-size: 14px; color: var(--ink-3); }
 .cmd {
   display: flex; align-items: stretch; gap: 0; border-radius: 14px; overflow: hidden; direction: ltr;
-  background: var(--bg-deep); box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: color-mix(in srgb, var(--bg-deep) 66%, transparent); box-shadow: inset 0 0 0 1px var(--line-strong);
 }
-:root[data-theme="light"] .cmd { background: var(--bg-2); }
-:root[data-theme="light"] .cmd pre { color: var(--ink); }
-:root[data-theme="light"] .copy { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
-:root[data-theme="light"] .copy:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-:root[data-theme="light"] .copy.is-done { color: var(--on-acc); background: var(--acc); }
+:root[data-zl-theme="light"] .cmd { background: color-mix(in srgb, var(--bg-2) 62%, transparent); }
+:root[data-zl-theme="light"] .cmd pre { color: var(--ink); }
+:root[data-zl-theme="light"] .copy { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+:root[data-zl-theme="light"] .copy:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+:root[data-zl-theme="light"] .copy.is-done { color: var(--on-acc); background: var(--acc); }
 .cmd pre {
   flex: 1; min-width: 0; margin: 0; padding: 16px 18px; overflow-x: auto; white-space: pre; tab-size: 2;
   font-size: 13.5px; line-height: 1.6; color: var(--ink); font-variation-settings: "wdth" 90; scrollbar-width: thin;
@@ -215,10 +206,11 @@
 .copy:hover { background: rgba(255, 255, 255, .1); }
 .copy .i { font-size: 17px; }
 .copy.is-done { color: var(--on-acc); background: var(--acc); }
-.steps .cmd__blocked { color: var(--acc-text); }
-.path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.path span { padding: 2px 10px; border-radius: 8px; background: var(--glass-hi); box-shadow: inset 0 0 0 1px var(--glass-line); font-size: 14px; font-weight: 700; }
-.path i { font-style: normal; color: var(--ink-3); }
+.cmd__blocked { color: var(--acc-text); }
+/* a path through menus runs on with the sentence around it, its steps wrapping like words */
+.path { display: inline; }
+.path span { display: inline-block; margin-block: 2px; padding: 1px 9px; border-radius: 8px; background: var(--glass-hi); box-shadow: inset 0 0 0 1px var(--glass-line); font-size: 14px; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.path i { margin-inline: 5px; font-style: normal; color: var(--ink-3); }
 .install__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .install__more > div { padding: 22px; border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--line-strong); min-width: 0; }
 .install__more h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
@@ -229,9 +221,6 @@
 @media (max-width: 560px) {
   .cmd { flex-direction: column; }
   .copy { justify-content: center; height: 44px; border-left: 0; border-top: 1px solid; }
-  .steps > li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
-  .steps > li::before { width: 32px; height: 32px; font-size: 13px; }
-  .steps > li > div { padding-top: 4px; }
 }
 
 /* ───────── translate: telegram ───────── */
@@ -334,60 +323,24 @@
   .phero__kanji { font-size: clamp(170px, 52vw, 420px); }
 }
 
-/* the terminal on the Discord page: the lines come in one by one, and at rest all of them are there */
-.term, .webwin { border-radius: var(--r-l); overflow: hidden; background: var(--glass-strong); box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow); direction: ltr; }
-.term__bar, .webwin__bar { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--glass-line); color: var(--ink-3); }
-.term__bar i, .webwin__bar i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-.term__bar span { margin-inline-start: 10px; }
-.term__body { display: grid; gap: 12px; padding: clamp(20px, 3vw, 30px); font-size: clamp(11.5px, .62rem + .42vw, 14px); line-height: 1.6; color: var(--ink-2); }
-.term__cmd { color: var(--ink); overflow-wrap: anywhere; }
-.term__p { color: var(--acc-text); }
-.term__l b { color: var(--ink); font-weight: 600; }
-.term__sel { color: var(--acc-text); }
-.term__ok { display: flex; align-items: center; gap: 8px; color: var(--kin); }
-.term__ok .i { font-size: 18px; }
-:root[data-theme="light"] .term, :root[data-theme="light"] .webwin { background: var(--surface); }
-.js .term__l { opacity: 0; transform: translateY(6px); }
-.is-ready .term__l { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--l) * 380ms + 900ms); }
-.term__sel::after { content: ""; display: inline-block; width: .55em; height: 1.1em; margin-inline-start: 6px; vertical-align: -.2em; background: currentColor; animation: caret 1.1s steps(1) infinite; }
-@keyframes caret { 50% { opacity: 0; } }
-
-/* Telegram Web in a window: what you wrote goes out translated, a reply comes in translated */
-.webwin__url { flex: 1; margin-inline: 10px; padding: 5px 12px; border-radius: 999px; background: var(--glass-hi); box-shadow: inset 0 0 0 1px var(--glass-line); color: var(--ink-2); text-align: center; }
-.webwin__us { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--acc); color: var(--on-acc); }
-.webwin__us .i { font-size: 16px; }
-.webwin__chat { display: grid; gap: 16px; padding: clamp(20px, 3vw, 30px); }
-.bub { display: grid; gap: 6px; max-width: 86%; padding: 12px 16px; border-radius: 18px; font-size: clamp(14.5px, .8rem + .3vw, 16.5px); line-height: 1.5; overflow-wrap: anywhere; }
-.bub small { font-size: 12.5px; line-height: 1.45; }
-.bub--me { justify-self: end; border-end-end-radius: 6px; background: var(--acc); color: var(--on-acc); }
-.bub--me small { opacity: .78; }
-.bub--them { justify-self: start; border-end-start-radius: 6px; background: var(--glass-hi); box-shadow: inset 0 0 0 1px var(--glass-line); }
-.bub__tr { display: grid; gap: 2px; padding-inline-start: 10px; border-inline-start: 2px solid var(--acc); color: var(--ink-2); }
-.bub__tr b { color: var(--acc-text); font-size: 11.5px; }
-.js .bub { opacity: 0; transform: translateY(10px) scale(.98); }
-.is-ready .bub { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .9s var(--ease); transition-delay: 1s; }
-.is-ready .bub--them { transition-delay: 1.7s; }
-
-/* ───────── platforms: install on a rail ───────── */
+/* ───────── platforms: install, every step in view at once ───────── */
 
 .ptabs { display: inline-flex; max-width: 100%; margin-top: clamp(32px, 4vw, 48px); border: 0; border-radius: 16px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); }
 .ppanel { margin-top: 26px; }
-.pinst > .prail { margin-top: clamp(32px, 4vw, 48px); }
-.prail .rail__title { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 400; letter-spacing: .04em; }
-.scard {
-  display: flex; flex-direction: column; gap: 14px; width: clamp(260px, 27vw, 340px); min-height: 260px; padding: clamp(22px, 2.4vw, 30px);
-  border-radius: var(--r-l); background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line);
-}
-.scard--wide { width: clamp(290px, 44vw, 580px); }
-.scard__n { margin-bottom: auto; padding-bottom: 18px; font-family: var(--font-display); font-size: clamp(48px, 4vw, 68px); line-height: .9; color: var(--acc-text); }
+/* on a phone the four systems sit two by two, so none of them is cut off */
+@media (max-width: 520px) { .ptabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; } .ptabs .tab { justify-content: center; } }
+.ppanel--solo { margin-top: clamp(32px, 4vw, 48px); }
+.psteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.scard { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--glass-line); transform: translateZ(0); }
+.scard--wide { grid-column: span 2; }
+.scard__n { padding-bottom: 4px; font-family: var(--font-display); font-size: clamp(40px, 3.6vw, 58px); line-height: .9; color: var(--acc-text); }
 .scard > p { font-size: var(--fs-m); line-height: 1.55; }
 .scard .note { font-size: 14px; color: var(--ink-3); }
 .scard .cmd pre { font-size: 12.5px; padding: 14px 16px; }
 .scard .path span { font-size: 13.5px; }
-@media (max-width: 560px) {
-  .prail .rail__track { align-items: flex-start; }
-  .scard, .scard--wide { width: min(84vw, 360px); min-height: 0; }
-  .scard__n { margin-bottom: 0; padding-bottom: 6px; }
+@media (max-width: 900px) {
+  .psteps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .scard--wide { grid-column: auto; }
 }
 
 /* ───────── platforms: good to know, the other platform ───────── */

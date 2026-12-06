@@ -57,12 +57,14 @@ needs `pip install fonttools brotli`.
 | `public/translate/index.html` | translate.zolatau.com: what the plugin does, for every platform, and the way to each platform's page |
 | `public/discord/index.html` | zolatau.com/discord: installing AI Translate for Discord |
 | `public/telegram/index.html` | zolatau.com/telegram: installing AI Translate for Telegram |
-| `public/404.html` | Not-found page for both domains. Follows the saved theme and language like every other page |
+| `public/translate/privacy/index.html` | translate.zolatau.com/privacy: what the plugin keeps, what it sends where, what can reach me. The footer's Privacy link on every page leads here |
+| `public/404.html` | Not-found page for both domains. Follows the saved language; always dark, whatever theme is saved |
 | `public/_headers` | Cache and security headers |
 | `public/robots.txt` | Crawling |
 | `public/assets/i18n/*.js` | Interface text in 16 languages, one file each; `en.js` is the reference |
-| `public/assets/js/site.js` | Shared behaviour: language, theme, the world behind the page, the loading screen, the bar, tabs, rails, questions, the platform chooser, the privacy window, the cat |
-| `public/assets/js/home.js` | Only the personal page: the first name, the AI Translate demo, my languages, the clock |
+| `public/assets/js/site.js` | Shared behaviour: language, theme, the world behind the page, the loading screen, the bar, tabs, questions, the platform chooser, the cat |
+| `public/assets/js/demo.js` | The AI Translate demo (you write, it goes out in a friend's language): on zolatau.com and in the hero of the platform pages |
+| `public/assets/js/home.js` | Only the personal page: the first name, my languages, the clock |
 | `public/assets/js/translate.js` | Only translate.zolatau.com: its examples |
 | `public/assets/css/site.css` | **Generated** from `src/css/` |
 | `public/assets/css/fonts.css` | **Generated** by `src/fonts.py` |
@@ -84,12 +86,16 @@ JavaScript switched off, and **also** in `public/assets/i18n/en.js`, which is
 what the language switcher uses. Changing an English phrase means changing it
 in both places. The other fifteen files are translated from `en.js`.
 
-The privacy window is in every page that has a footer (the four pages, not the
-404), so its English text changes in all four and in `en.js`.
+The privacy text is a page of its own, `public/translate/privacy/index.html`
+(translate.zolatau.com/privacy), so its English changes there and in `en.js`.
+The names of the plugin's settings in it are quoted exactly as the plugin shows
+them in each language, in that language's own quotation marks.
 
 The chosen language and the light or dark theme are remembered across both
-domains. The default language comes from the browser; anything outside the
-sixteen falls back to English.
+domains and on every page, except that the 404 is always dark. The theme lives
+in `data-zl-theme` on `<html>`, never `data-theme`, which a viewer embedding the
+page may set for its own reasons. The default language comes from the browser;
+anything outside the sixteen falls back to English.
 
 The README is in 16 languages as well: `README.md` in English plus
 `docs/README.<code>.md`. The header is a row of sixteen links where the current
@@ -103,7 +109,7 @@ sixteen and keeping their structure identical.
 change before it goes up. It is not the Worker: the redirects below and the
 rules in `public/_headers` are not reproduced, and nothing is cached. The
 personal page is at `/`, the plugin's page at `/translate/`, the install pages
-at `/discord/` and `/telegram/`.
+at `/discord/` and `/telegram/`, the privacy page at `/translate/privacy/`.
 
 Cloudflare Workers, built from this repository on every push. `wrangler.jsonc`
 lists the routes; DNS records and certificates are created by Cloudflare itself
@@ -113,6 +119,10 @@ on the first publish.
 `/builds/` on both domains redirects to `builds.zolatau.com`, a separate Worker
 that hands out the plugin's builds — this site has no control over it and
 cannot break it.
+
+translate.zolatau.com/privacy is served from `public/translate/privacy/` by
+`worker.js`, and zolatau.com/privacy redirects there; both are why `/privacy`
+is in `run_worker_first`.
 
 `zolatau.com/discord/` and `zolatau.com/telegram/` are the install pages, where
 the platform chooser (the "Install" and "AI Translate" buttons) sends people.

@@ -10,15 +10,18 @@ that world or on frosted glass; there are no boxes for their own sake.
 
 Dela Gothic One for display, Onest for text (IBM Plex Sans for Arabic, Thai
 and Korean, Zen Kaku Gothic New for Japanese), Martian Mono for small labels.
-The 茂住 seal, the kanji of each section and the white cat carry the
-character.
+The 茂住 seal, the kanji in the menu and the white cat carry the character.
 
 ## Rules
 
 - **Dark is the main theme.** Light is a full second theme, never an inversion.
-- **The theme and the language are remembered on every page**, the 404 too:
-  cookie `zl-theme` / `zl-lang` on `.zolatau.com`, plus `localStorage`. The
-  inline head script applies them before the first paint.
+- **The theme and the language are remembered on every page**: cookie
+  `zl-theme` / `zl-lang` on `.zolatau.com`, plus `localStorage`. The inline
+  head script applies them before the first paint, into `data-zl-theme` and
+  `lang`. The 404 keeps the language but is always night, with no theme button.
+- **Quotation marks follow each language**: “…” in English, „…“ in German,
+  « … » in French, «…» in Russian, 「…」 in Japanese, and so on. The names of
+  the plugin's settings are quoted exactly as the plugin shows them.
 - **No em dashes** in the site's text.
 - **No counts as selling points.** No "16 languages", no "4 providers": a
   number appears only where it is a fact someone needs (a step, a limit).
@@ -49,8 +52,8 @@ that read in one theme only.
 | `--acc-text` / `--acc-soft` | `#C4B5FD` / violet 16 % | `#3447BF` / blue 14 % | accent as text; tag backgrounds |
 | `--on-acc` | `#140E26` | `#FFFFFF` | text on `--acc` |
 | `--line` / `--line-strong` | ink 12 % / 24 % | ink 14 % / 26 % | rules and outlines |
-| `--glass` / `--glass-line` / `--glass-hi` / `--glass-strong` | | | frosted panels, their edge, their highlight, dialogs |
-| `--seal` / `--on-seal` | `#7C5CF0` / white | `#4158D6` / white | the seal in the bar, the loader and the footer |
+| `--glass` / `--glass-line` / `--glass-hi` / `--glass-strong` | | | frosted panels, their edge, their highlight, the chooser and the menus |
+| `--seal` / `--on-seal` | `#7C5CF0` / white | `#4158D6` / white | the seal in the bar and the loader of zolatau.com, and on the 404 |
 | `--bubble` / `--on-bubble` | | | the cat's speech bubble |
 | `--cat-fur` | `#F3EDE3` | `#FFFFFF` | the cat is white in both themes, without an outline |
 | `--n` | 0 | 1 | how far the sky has turned to night; drives the world's crossfade |
@@ -69,8 +72,9 @@ Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
   over the whole page. A mouse moves the ranges a little apart. The screen is
   measured once per width, so a phone's toolbar does not shake the world.
 - **Loader**: once a browser session across both domains (a session cookie on
-  `.zolatau.com` and `sessionStorage`). The seal glows in, the ground
-  brightens, the name writes itself, then the seal flies into the bar, where a
+  `.zolatau.com` and `sessionStorage`). The icon of the bar glows in (the seal
+  on zolatau.com, the translator's icon on the plugin's pages), the ground
+  brightens, the name writes itself, then the icon flies into the bar, where a
   glass circle has opened for it; it presses in and the bar opens. At most
   3 s; a click skips it. Never with reduced motion, never on the 404.
 - **Hover** (`.pb`): the pointer-origin fill grows in .45 s on a small button
@@ -94,14 +98,14 @@ once, the glow on the horizon, the sun and the moon, and three ranges of dunes
 widths (`public/assets/img/world/`). A picture is shown only once it has
 arrived. The footer has its own picture: the dunes seen from above.
 
-**Nav pill.** Floating glass pill, centred. On the left the seal shows the kanji
-of the section in view, taken from `data-seal` on the section, and stamps itself
-again on every change: 茂住, 作品, 自己紹介, 連絡 on the home page; 翻訳, 導入,
-本音, 機能, 鍵, 質問 on translate.zolatau.com; 声 or 電報, then 導入, 更新, 質問
-on the platform pages; 連絡 at the footer everywhere. The current link sits in
-a drop of glass that stretches from link to link. The bar hides after a clear
-scroll down and comes back on a small scroll up. Phone: seal, theme, language,
-menu; the menu is full screen with the same links, each with its kanji.
+**Nav pill.** Floating glass pill, centred. On the left one icon that never
+changes: the 茂住 seal on zolatau.com, the translator's icon on
+translate.zolatau.com, the platform pages and the privacy page. The plugin's
+pages have no zolatau.com icon in the bar; the menu and the footer lead there.
+The link of the section in view sits in a drop of glass that stretches from
+link to link. The bar hides after a clear scroll down and comes back on a small
+scroll up. Phone: icon, theme, language, menu; the menu is full screen with the
+same links, each with its kanji.
 
 **Home.** The hero: a chip with the news, the name (the first name changes
 script inside the width of the surname), one line about AI Translate, and the
@@ -112,27 +116,31 @@ English, Korean, German; the reader's own gives its place to Russian), in the
 same style. Under it "Where it works": Discord and Telegram as two squares,
 Telegram Desktop (in development) and Instagram (planned) stacked beside them,
 the four together one rectangle. Then About: the photo cut out in a glass
-frame with the seal, the bio, three facts and my languages.
+frame with the seal, the bio, three facts and my languages. The demo lives in
+`demo.js`, which the platform pages load as well.
 
 **Footer.** Every page except the 404. "Feedback" with the Discord server and
 Telegram as large links; a glass panel with Projects (AI Translate, the source
 code, Privacy) and Site (theme, language, back to top). Under it the wordmark
-ZOLATAU, the cat sitting on its T, and a line with the copyright and the seal.
+ZOLATAU, the cat sitting on its T, and a line with the copyright. The wordmark
+is ordinary text: a click on it clears a selection like anywhere else.
 
-**Privacy.** A `<dialog>` on every page with a footer, opened from Privacy and
-by `#privacy` in the address. What the plugin stores, what it sends where,
-what each provider does with requests (with links to their documents, as of
-the date at the top), what can reach me, updates, removal. The names of the
-plugin's settings are quoted exactly as the plugin shows them in each language.
+**Privacy.** A page of its own at translate.zolatau.com/privacy, in the same
+world with the plugin's bar and the footer. The heading and the lead, then the
+document on one frosted panel, with its contents beside it on a wide screen,
+marking the part being read. What the plugin stores, what it sends where, what
+each provider does with requests (with links to their documents, as of the
+date at the top), what can reach me, updates, removal.
 
 **Platform chooser.** A `<dialog>` with Discord and Telegram, opened by every
 `[data-pick]` button (the Install button of translate.zolatau.com). Focus moves
 to the first option and back on close; Tab goes round inside; Escape and a
 click outside close it.
 
-**Rail (`[data-rail]`).** Native horizontal scroller with snap, buttons, keys,
-a counter, a progress bar and mouse drag. A vertical wheel always scrolls the
-page. Works right to left.
+**Install steps.** Every step in view at once, nothing scrolls sideways: a grid
+of frosted cards, three to a row, the card with the command (or the longest
+text) twice as wide; one column on a phone. The systems of the Discord page are
+tabs above it, two by two on a phone.
 
 **Cat.** White in both themes, with oval pupils that follow the pointer. A tap
 plays a different move each time (hop, wiggle, stretch, bounce, spin, shake,
@@ -141,9 +149,10 @@ first, then in others.
 
 ## The plugin's pages
 
-translate.zolatau.com, zolatau.com/discord and zolatau.com/telegram stand in the
-same world, with the same bar, footer and privacy dialog. Their panels (feature
-tiles, step cards, the comparison, the providers table, the cards under "Good
-to know") are frosted glass like the tiles on the home page, so the stars never
-show through text. The hero of a platform page keeps its kanji drawn in a
-quiet outline behind the scene.
+translate.zolatau.com, zolatau.com/discord, zolatau.com/telegram and the
+privacy page stand in the same world, with the same bar and footer. Their
+panels (feature tiles, step cards, the comparison, the providers table, the
+cards under "Good to know", command boxes) are frosted glass like the tiles on
+the home page, in both themes, so the stars never show through text. The hero
+of a platform page shows the same demo as the home page, with its kanji drawn in
+a quiet outline behind it.

@@ -18,7 +18,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // /discord and /telegram go through worker.js so that translate.zolatau.com
-    // sends them on to zolatau.com, where they are pages of their own.
-    "run_worker_first": ["/", "/index.html", "/translate", "/translate/*", "/builds", "/builds/*", "/discord", "/discord/*", "/telegram", "/telegram/*"]
+    // sends them on to zolatau.com, where they are pages of their own. /privacy
+    // goes through it so that translate.zolatau.com/privacy finds its page, and
+    // zolatau.com/privacy is sent there.
+    "run_worker_first": ["/", "/index.html", "/translate", "/translate/*", "/builds", "/builds/*", "/discord", "/discord/*", "/telegram", "/telegram/*", "/privacy", "/privacy/*"]
   }
 }

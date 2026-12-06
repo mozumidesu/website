@@ -38,10 +38,10 @@
     const file = location.protocol === "file:";
     const dev = file || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith(".workers.dev");
     if (!dev) return;
-    const up = file && page !== "home" && page !== "lost" ? "../" : "";
+    const up = !file || page === "home" || page === "lost" ? "" : page === "privacy" ? "../../" : "../";
     const base = file
-      ? { home: up + "index.html", translate: up + "translate/index.html", discord: up + "discord/index.html", telegram: up + "telegram/index.html" }
-      : { home: "/", translate: "/translate/", discord: "/discord/", telegram: "/telegram/" };
+      ? { home: up + "index.html", translate: up + "translate/index.html", discord: up + "discord/index.html", telegram: up + "telegram/index.html", privacy: up + "translate/privacy/index.html" }
+      : { home: "/", translate: "/translate/", discord: "/discord/", telegram: "/telegram/", privacy: "/translate/privacy/" };
     $$("[data-link]").forEach(a => {
       const hash = a.getAttribute("href").split("#")[1];
       a.href = base[a.dataset.link] + (hash ? "#" + hash : "");
@@ -130,32 +130,57 @@
   let readyI18n;
   i18n.ready = new Promise(r => (readyI18n = r));
 
-  /* ── theme: dark by default; a change plays a sunset or a sunrise, and every colour of the page fades with the sky ── */
+  /* ── theme: dark by default and remembered on every page; a change plays a sunset or a sunrise, and every colour of the
+     page fades with the sky. The theme lives in data-zl-theme, which nothing but this site touches (a viewer that embeds
+     the page may set data-theme for its own reasons). The 404 is always dark ── */
   const THEME_BG = { dark: "#0B0814", light: "#ECEBF8" };
+  const FIXED_DARK = page === "lost";
+  let wanted = null;
   const theme = {
-    get: () => (root.dataset.theme === "light" ? "light" : "dark"),
+    get: () => (root.dataset.zlTheme === "light" ? "light" : "dark"),
     meta() { const m = $('meta[name="theme-color"]'); if (m) m.content = THEME_BG[this.get()]; },
     label() {
       $$("[data-theme-toggle]").forEach(b => b.setAttribute("aria-label", i18n.t(this.get() === "dark" ? "theme.toLight" : "theme.toDark") || "Theme"));
     },
-    set(next) {
-      if (next === this.get()) return;
-      root.dataset.theme = next;
+    /* the choice is saved at once; the sky turns once the other theme's pictures are in, at most 1.2 s later, so the dunes
+       never go missing halfway. A page brought back or told by another tab turns at once, without the sunset */
+    set(next, instant) {
+      if (FIXED_DARK || next === (wanted || this.get())) return;
+      wanted = next;
       store.set("theme", next);
-      this.label();
-      this.meta();
-      world.load(next === "dark" ? "n" : "d");
-      emit("theme");
+      const cls = next === "dark" ? "n" : "d";
+      const turn = () => {
+        if (wanted !== next) return;
+        wanted = null;
+        if (instant) root.classList.add("no-anim");
+        root.dataset.zlTheme = next;
+        this.label();
+        this.meta();
+        emit("theme");
+        if (instant) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-anim")));
+      };
+      world.load(cls);
+      if (instant || reduce.matches) turn(); else world.ready(cls, 1200).then(turn);
     },
-    toggle() { this.set(this.get() === "dark" ? "light" : "dark"); }
+    toggle() { this.set((wanted || this.get()) === "dark" ? "light" : "dark"); }
   };
+
+  /* a page brought back from the back-forward cache, or a choice made in another tab, catches up with the saved one */
+  const catchUp = () => {
+    const t = store.get("theme"), l = store.get("lang");
+    if ((t === "light" || t === "dark") && t !== theme.get()) theme.set(t, true);
+    if (l && CODES.includes(l) && l !== i18n.lang) i18n.set(l);
+  };
+  addEventListener("pageshow", e => { if (e.persisted) catchUp(); });
+  addEventListener("storage", e => { if (e.key === "zl-theme" || e.key === "zl-lang") catchUp(); });
 
   /* ── the world: pre-rendered layers of dunes, moved by the scroll; nothing is drawn in 3D while the page runs ── */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const world = (() => {
     const el = $(".world"), base = new URL("../img/world/", SELF.src).href;
     const SIZES = { far: [3200, 1600], mid: [3200, 1600], near: [3200, 1600], bird: [2400, 1200] };
-    /* a picture is shown only once it has arrived; the current theme's first, the other one when the page is idle */
+    /* a picture is shown only once it has arrived: the current theme's first, then the other theme's as soon as those are
+       in, so a change of theme finds its dunes already there */
     const load = cls => $$(`img.${cls}[data-src]`).forEach(img => {
       const n = img.dataset.src, kind = n.split("-")[0], [a, b] = SIZES[kind];
       img.sizes = kind === "bird" ? "100vw" : "(orientation: portrait) 170vh, 110vw";
@@ -165,9 +190,17 @@
       const show = () => img.classList.add("is-in");
       if (img.complete && img.naturalWidth) show(); else img.addEventListener("load", show, { once: true });
     });
-    load(theme.get() === "dark" ? "n" : "d");
-    addEventListener("load", () => setTimeout(() => load(theme.get() === "dark" ? "d" : "n"), 2500));
-    if (!el) return { load };
+    /* resolves when every dune of a theme has arrived or failed, or after `most` milliseconds */
+    const arrived = img => new Promise(r => {
+      if (img.complete && img.naturalWidth && !img.dataset.src) return r();
+      img.addEventListener("load", r, { once: true });
+      img.addEventListener("error", r, { once: true });
+    });
+    const ready = (cls, most) => Promise.race([Promise.all($$(`.dune img.${cls}`).map(arrived)), sleep(most)]);
+    const now = theme.get() === "dark" ? "n" : "d", other = now === "n" ? "d" : "n";
+    load(now);
+    if (!FIXED_DARK) ready(now, 4000).then(() => setTimeout(() => load(other), 300));
+    if (!el) return { load, ready };
 
     /* the stars are drawn once, tall enough for a phone's toolbar to come and go */
     const stars = () => {
@@ -219,7 +252,7 @@
 
     /* the sun and the moon are buttons: the one in the sky sets and the other rises */
     d.addEventListener("click", e => { const o = e.target.closest && e.target.closest("[data-orb]"); if (o) theme.set(o.dataset.orb === "sun" ? "dark" : "light"); });
-    return { load };
+    return { load, ready };
   })();
 
   /* ── language picker ── */
@@ -328,21 +361,11 @@
       addEventListener("resize", () => { edges = null; restBlob(); }, { passive: true });
     }
 
-    /* the seal in the bar shows the section in view, stamped again on every change */
-    const stamp = $("[data-stamp]", el), stampText = stamp && $("b", stamp);
-    const stampTo = t => {
-      if (!stampText || stampText.textContent === t) return;
-      stampText.textContent = t;
-      const n = [...t].length;
-      stampText.className = "is-" + (n <= 1 ? 1 : n <= 2 ? 2 : 4);
-      if (reduce.matches) return;
-      stamp.classList.remove("is-stamping");
-      void stamp.offsetWidth;
-      stamp.classList.add("is-stamping");
-    };
-    /* the section in view is the last one whose top has passed 40% of the screen; at the very bottom, the last one */
-    const anchors = $$('.nav__links a[href^="#"], .menu__links a[href^="#"]'), secs = $$("[data-seal]");
-    const home = stampText ? stampText.textContent : "";
+    /* the link to the section in view is marked, in the bar, the menu and a page's contents. That section is the last one
+       whose top has passed 40% of the screen; at the very bottom, the last one */
+    const anchors = $$('.nav__links a[href^="#"], .menu__links a[href^="#"], .toc a[href^="#"]');
+    const secs = [...new Set(anchors.map(a => a.hash))].map(h => d.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     let cur = null;
     const pick = () => {
       if (!secs.length) return;
@@ -354,7 +377,6 @@
       cur = s;
       anchors.forEach(a => a.classList.toggle("is-active", !!s && a.hash === "#" + s.id));
       if (!links || !links.matches(":hover")) restBlob();
-      stampTo(s ? s.dataset.seal : home);
     };
     let pk = 0;
     const pickSoon = () => { if (!pk) pk = requestAnimationFrame(() => { pk = 0; pick(); }); };
@@ -490,31 +512,29 @@
     await Promise.race([Promise.all([pic, i18n.ready]).then(() => sleep(Math.max(0, 1500 - (performance.now() - t0)))), sleep(3000), skip]);
     await i18n.ready;
 
-    /* the flying seal is a copy of the bar's own seal, scaled up to the loader's, so both ends of the flight are the same picture */
-    const mk = $(".stamp", ld), to = $(".nav__mark .stamp");
-    if (to) {
+    /* the icon that flies is a copy of the bar's own (the seal, or the translator's icon), scaled up to the loader's, so both
+       ends of the flight are the same picture */
+    const mk = $(".ld__icon", ld), to = $(".nav__mark > span");
+    if (to && mk) {
       const a = mk.getBoundingClientRect(), b = to.getBoundingClientRect();
       const ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2;
-      const s = to.offsetWidth || 36, k = (mk.offsetWidth || 64) / s, word = $("b", mk).textContent;
+      const s = to.offsetWidth || 36, k = (mk.offsetWidth || 64) / s;
+      const tilt = to.classList.contains("stamp") ? "rotate(-4deg)" : "rotate(0deg)";
       const fl = to.cloneNode(true);
-      fl.removeAttribute("data-stamp");
-      fl.className = "stamp flyer";
-      const fb = $("b", fl);
-      fb.textContent = word;
-      fb.className = "is-" + ([...word].length <= 1 ? 1 : [...word].length <= 2 ? 2 : 4);
-      Object.assign(fl.style, { left: bx - s / 2 + "px", top: by - s / 2 + "px", width: s + "px", height: s + "px", transform: `translate(${(ax - bx).toFixed(1)}px,${(ay - by).toFixed(1)}px) scale(${k.toFixed(3)}) rotate(-4deg)` });
+      fl.classList.add("flyer");
+      Object.assign(fl.style, { left: bx - s / 2 + "px", top: by - s / 2 + "px", width: s + "px", height: s + "px", transform: `translate(${(ax - bx).toFixed(1)}px,${(ay - by).toFixed(1)}px) scale(${k.toFixed(3)}) ${tilt}` });
       d.body.appendChild(fl);
       mk.style.visibility = "hidden";
       root.classList.add("landing");
       void fl.offsetWidth;
-      requestAnimationFrame(() => { fl.classList.add("is-flying"); fl.style.transform = "rotate(-4deg)"; });
+      requestAnimationFrame(() => { fl.classList.add("is-flying"); fl.style.transform = tilt; });
       /* it lands into a glass circle that has opened around it, presses in, and the bar opens */
       setTimeout(() => {
         root.classList.remove("loading", "landing");
         fl.remove();
-        to.classList.remove("is-landed", "is-stamping");
+        to.classList.remove("is-landed");
         void to.offsetWidth;
-        to.classList.add($("b", to).textContent === word ? "is-landed" : "is-stamping");
+        to.classList.add("is-landed");
         emit("navopen");
       }, 870);
     } else {
@@ -764,17 +784,6 @@
     });
   };
 
-  /* ── privacy: a calm sheet over the page, from the link in the footer ── */
-  const privacy = () => {
-    const dlg = $("#privacy");
-    if (!dlg || !dlg.showModal) return;
-    $$("[data-privacy]").forEach(b => b.addEventListener("click", () => dlg.showModal()));
-    $$("[data-privacy-close]", dlg).forEach(b => b.addEventListener("click", () => dlg.close()));
-    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    /* zolatau.com/#privacy opens it once the page is ready */
-    on("ready", () => { if (location.hash === "#privacy" && !dlg.open) dlg.showModal(); });
-  };
-
   // An extension can take the clipboard over and still answer as though it had
   // written to it: uBlock Origin stops an install command like the Windows one
   // and both ways of copying come back happy, with the clipboard untouched.
@@ -953,84 +962,6 @@
     i18n.on(() => { const D = demoData(false); els.forEach(el => { const v = D[el.dataset.ex]; if (v != null) el.textContent = v; }); });
   };
 
-  /* ── rails: native sideways scrollers; buttons, keys, a counter and mouse drag on top ── */
-  const rails = () => {
-    $$("[data-rail]").forEach(root => {
-      const track = $(".rail__track", root), bar = $(".rail__bar i", root);
-      const prev = $("[data-prev]", root), next = $("[data-next]", root), count = $("[data-count]", root);
-      if (!track) return;
-      const items = [...track.children];
-      const rtl = () => getComputedStyle(track).direction === "rtl";
-      /* everything below counts from the start edge, so it reads the same right to left */
-      const pos = () => Math.abs(track.scrollLeft);
-      const max = () => track.scrollWidth - track.clientWidth;
-      const pad = () => parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
-      const startOf = it => (rtl() ? track.clientWidth - it.offsetLeft - it.offsetWidth : it.offsetLeft);
-      const index = (bias = 0) => {
-        let best = 0, dist = Infinity;
-        items.forEach((it, i) => {
-          const dd = Math.abs(startOf(it) - pad() - pos() - bias * it.offsetWidth);
-          if (dd < dist) { dist = dd; best = i; }
-        });
-        return best;
-      };
-      const go = i => {
-        i = Math.max(0, Math.min(items.length - 1, i));
-        const to = Math.min(max(), Math.max(0, startOf(items[i]) - pad()));
-        track.scrollTo({ left: rtl() ? -to : to, behavior: reduce.matches ? "auto" : "smooth" });
-      };
-      const two = n => String(n).padStart(2, "0");
-      const update = () => {
-        const m = max(), at = pos(), end = at >= m - 2;
-        const i = end ? items.length - 1 : index();
-        if (count) count.textContent = two(i + 1) + " / " + two(items.length);
-        if (prev) prev.disabled = at <= 2;
-        if (next) next.disabled = end;
-        if (bar) {
-          const w = Math.max(0.08, track.clientWidth / track.scrollWidth);
-          bar.style.setProperty("--w", (w * 100).toFixed(2) + "%");
-          bar.style.setProperty("--t", (m > 0 ? (at / m) * (1 / w - 1) * 100 : 0).toFixed(2) + "%");
-        }
-      };
-      if (prev) prev.addEventListener("click", () => go(index() - 1));
-      if (next) next.addEventListener("click", () => go(index() + 1));
-      track.addEventListener("keydown", e => {
-        if (e.target !== track) return;
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); go(index() + (rtl() ? -step : step)); }
-        else if (e.key === "Home") { e.preventDefault(); go(0); }
-        else if (e.key === "End") { e.preventDefault(); go(items.length - 1); }
-      });
-      let raf = 0;
-      track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-      /* a mouse can drag; touch and trackpads scroll natively */
-      let down = false, moved = false, x0 = 0, s0 = 0;
-      track.addEventListener("pointerdown", e => {
-        if (e.pointerType !== "mouse" || e.button !== 0) return;
-        down = true; moved = false; x0 = e.clientX; s0 = track.scrollLeft;
-      });
-      addEventListener("pointermove", e => {
-        if (!down) return;
-        const dx = e.clientX - x0;
-        if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add("is-drag"); }
-        if (moved) track.scrollLeft = s0 - dx;
-      });
-      addEventListener("pointerup", () => {
-        if (!down) return;
-        down = false;
-        if (!moved) return;
-        const keep = track.scrollLeft;
-        track.classList.remove("is-drag");
-        track.scrollLeft = keep;
-        go(index(Math.abs(keep) > Math.abs(s0) ? 0.35 : -0.35));
-      });
-      track.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-      track.addEventListener("dragstart", e => e.preventDefault());
-      new ResizeObserver(update).observe(track);
-      update();
-    });
-  };
-
   /* ── start ── */
   /* a page script that runs after the page is ready still gets its turn */
   const whenReady = f => (root.classList.contains("is-ready") ? f() : on("ready", f));
@@ -1050,11 +981,9 @@
   marquees();
   hoverFill();
   picker();
-  privacy();
   tabsets();
   faqs();
   examples();
-  rails();
   i18n.set(i18n.lang).then(readyI18n);
   loader();
 })();
