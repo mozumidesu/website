@@ -72,7 +72,7 @@ needs `pip install fonttools brotli`.
 | `public/assets/img/` | Photo, the 茂住 seal, icons, link-preview images; `world/` holds the dunes and the footer view, by day and by night, at two widths |
 | `src/css/` | The real stylesheet sources, in four files by number |
 | `src/fonts.py` | Copies and subsets the fonts, writes `fonts.css` |
-| `docs/DESIGN.md` | The agreed design direction: tokens, motion rules, components. Read it before changing how anything looks |
+| `design/DESIGN.md` | The agreed design direction: tokens, motion rules, components. Read it before changing how anything looks |
 | `worker.js` | Which domain serves what, and the redirects |
 | `wrangler.jsonc` | Cloudflare settings: the routes for both domains |
 | `README.md`, `docs/README.<code>.md` | Description in 16 languages |
