@@ -69,7 +69,10 @@ Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
 - Easing `--ease` `cubic-bezier(.2, .7, .1, 1)` for entrances and hovers,
   `--ease-io` for the theme and the world.
 - **Theme**: the sun or the moon sets and the other rises, the sky, the dunes
-  and every token fade in 2.2 s. The sun and the moon are buttons too.
+  and every token fade in 2.2 s. The sun and the moon are buttons too. The one
+  that sets fades out on its way down and the one that rises fades in on its
+  way up, so the one below never rests on the sand at the bottom of the screen;
+  it can't be pressed there either.
 - **Ascent**: the near dunes move with 90 % of a screen over the first 1.7
   screens of scroll, the middle ones 58 %, the far ones 34 %; the sky moves
   over the whole page. A mouse moves the ranges a little apart. The screen is
@@ -78,8 +81,8 @@ Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
   `.zolatau.com` and `sessionStorage`). The icon of the bar glows in (the seal
   on zolatau.com, the translator's icon on the plugin's pages), the ground
   brightens, the name writes itself, then the icon flies into the bar, where a
-  glass circle has opened for it; it presses in and the bar opens. At most
-  3 s; a click skips it. Never with reduced motion, never on the 404.
+  glass circle has opened for it; it presses in and the bar opens. It waits
+  for every range of dunes of the theme, at most 3 s; a click skips it. Never with reduced motion, never on the 404.
 - **Hover** (`.pb`): the pointer-origin fill grows in .45 s on a small button
   and up to .9 s on a full row. On a touch screen it answers a tap only, never
   a scroll.
@@ -103,7 +106,14 @@ Content width `--maxw` 1200 px. The bar is `--nav-h` 60 px.
 once, the glow on the horizon, the sun and the moon, and three ranges of dunes
 (`far`, `mid`, `near`), each a pre-rendered WebP for day and for night at two
 widths (`public/assets/img/world/`). A picture is shown only once it has
-arrived. The footer has its own picture: the dunes seen from above.
+arrived. The footer has its own picture: the dunes seen from above. Both
+domains take the pictures from zolatau.com, so the first page on the other
+domain finds them in the cache. By night the day's pictures are hidden once
+the sky has turned: under the night's soft edges they drew a light line along
+every crest. The world is as tall as the screen with a phone's toolbars hidden
+(`100lvh`), so a toolbar coming or going never stretches the sky, moves the
+sun or lifts the dunes. The stars come from a fixed seed: a phone turned or a
+window resized keeps the same sky.
 
 **Nav pill.** Floating glass pill, centred. On the left one icon that never
 changes: the 茂住 seal on zolatau.com, the translator's icon on

@@ -135,7 +135,9 @@ code, kbd, pre { font-family: var(--font-mono); }
 
 /* ───────── the world behind the page: sky, stars, the sun and the moon, three ranges of dunes ───────── */
 
-.world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+/* as tall as the screen with a phone's toolbars hidden, whether they show or not, so their coming and going never stretches
+   the sky, moves the sun or lifts the dunes */
+.world { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
 .sky { position: absolute; left: 0; right: 0; top: -70%; height: 170%; will-change: transform; }
 .sky i { position: absolute; inset: 0; }
 .sky .d { background: linear-gradient(180deg, #6F8EE0 0%, #93A9EC 26%, #BFC5F2 44%, #E3DCF7 56%, #EEE9FA 66%, #EEE9FA 100%); }
@@ -154,6 +156,11 @@ code, kbd, pre { font-family: var(--font-mono); }
 .orb-moon { left: 79%; top: 27%; width: clamp(48px, 5vw, 78px); transform: translate(-50%, -50%) translateY(calc((1 - var(--n)) * 75vh)); background: radial-gradient(circle at 38% 36%, #FBF8FF 0 30%, #E6E0F7 48%, #CFC6EE 66%, rgba(207, 198, 238, 0) 71%); }
 .orb-moon::before { inset: -120%; background: radial-gradient(circle, rgba(200, 190, 255, .4), rgba(160, 140, 240, .12) 38%, rgba(150, 130, 230, 0) 64%); }
 .orb:focus-visible { outline-offset: 8px; }
+/* the one that sets fades on its way down and the one that rises comes in on its way up, so neither rests on the sand at the
+   bottom of the screen; the one below can't be pressed */
+.orb-sun { opacity: clamp(0, (.75 - var(--n)) / .35, 1); }
+.orb-moon { opacity: clamp(0, (var(--n) - .25) / .35, 1); }
+:root[data-zl-theme="dark"] .orb-sun, :root[data-zl-theme="light"] .orb-moon { pointer-events: none; }
 .dune { position: absolute; left: -5%; right: -5%; bottom: 0; height: calc(110vw / 2.37); min-height: 64vh; will-change: transform; }
 .dune img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .dune .n, .view .n { opacity: var(--n); }
@@ -162,6 +169,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 .dune img.is-in, .view img.is-in { visibility: visible; animation: img-in .9s var(--ease); }
 @keyframes img-in { from { opacity: 0; } }
 .dune img.is-now, .view img.is-now { animation: none; }
+/* by night the day's pictures go once the sky has turned: under the night's soft edges they drew a light line along every crest */
+:root[data-zl-theme="dark"] :is(.dune, .view) img.d { visibility: hidden; transition: visibility 0s 2.2s; }
 /* the page lets clicks through its empty space, so the sun and the moon can be pressed */
 main, .foot { position: relative; z-index: 2; }
 main { pointer-events: none; }

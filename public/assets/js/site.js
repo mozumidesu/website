@@ -177,7 +177,8 @@
   /* ── the world: pre-rendered layers of dunes, moved by the scroll; nothing is drawn in 3D while the page runs ── */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const world = (() => {
-    const el = $(".world"), base = new URL("../img/world/", SELF.src).href;
+    /* both domains take the pictures from zolatau.com, so a page on the other domain finds them in the cache too */
+    const el = $(".world"), base = onDomain ? "https://zolatau.com/assets/img/world/" : new URL("../img/world/", SELF.src).href;
     const SIZES = { far: [3200, 1600], mid: [3200, 1600], near: [3200, 1600], bird: [2400, 1200] };
     const PAINTS = !!(window.PerformanceObserver && PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.includes("paint"));
     /* a picture is shown only once it has arrived: the current theme's first, then the other theme's as soon as those are
@@ -212,7 +213,8 @@
     if (!FIXED_DARK) ready(now, 4000).then(() => setTimeout(() => load(other), 300));
     if (!el) return { load, ready };
 
-    /* the stars are drawn once, tall enough for a phone's toolbar to come and go */
+    /* the stars are drawn once, tall enough for a phone's toolbar to come and go. They come from a fixed seed, so a new
+       width (a phone turned, a window resized) keeps the same sky instead of scattering it */
     const stars = () => {
       const cv = $(".stars", el);
       if (!cv) return;
@@ -220,9 +222,11 @@
       cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
       const x = cv.getContext("2d");
       x.scale(dpr, dpr);
+      let seed = 0x2F6E2B1;
+      const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
       const count = Math.round(w * h / 5200);
       for (let i = 0; i < count; i++) {
-        const sx = Math.random() * w, sy = Math.pow(Math.random(), 1.6) * h * .78, r = Math.random() < .06 ? 1.6 : .5 + Math.random() * .8, a = .35 + Math.random() * .65;
+        const sx = rnd() * w, sy = Math.pow(rnd(), 1.6) * h * .78, r = rnd() < .06 ? 1.6 : .5 + rnd() * .8, a = .35 + rnd() * .65;
         if (r > 1.2) {
           const g = x.createRadialGradient(sx, sy, 0, sx, sy, r * 5);
           g.addColorStop(0, `rgba(235,228,255,${a * .5})`); g.addColorStop(1, "rgba(235,228,255,0)");
@@ -516,8 +520,8 @@
     setTimeout(() => ld.classList.add("lit"), 420);
     setTimeout(() => ld.classList.add("write"), 640);
     const t0 = performance.now();
-    const first = $(".dune img[srcset]");
-    const pic = first && !first.complete ? new Promise(r => { first.addEventListener("load", r, { once: true }); first.addEventListener("error", r, { once: true }); }) : Promise.resolve();
+    /* every range of dunes of the theme, not only the first, so none of them fades in after the loader has gone */
+    const pic = world.ready(theme.get() === "dark" ? "n" : "d", 3000);
     const skip = new Promise(r => ld.addEventListener("click", r, { once: true }));
     await Promise.race([Promise.all([pic, i18n.ready]).then(() => sleep(Math.max(0, 1500 - (performance.now() - t0)))), sleep(3000), skip]);
     await i18n.ready;
