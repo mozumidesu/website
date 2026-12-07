@@ -106,7 +106,6 @@ ZL.i18n.add("tr", {
   "tr.s1linux": "Bir terminal açın.",
   "tr.s2": "Bu komutu yapıştırın ve Enter'a basın.",
   "tr.s2blocked": "Bir tarayıcı eklentisi kopyalamayı engelledi. Komut seçili: Ctrl+C'ye, Mac'te Cmd+C'ye basın.",
-  "tr.s2atomic": "Atomik sistemler (Bazzite, Silverblue, SteamOS) için Discord'un Flatpak sürümü gerekir. Sisteme hiçbir şey kurulmaz: her şey ev klasörünüzde kalır ve kurulum programı bu klasörü Flatpak'e kendisi açar. rpm-ostree ile sistem imajına gömülü bir Discord yamalanamaz, çünkü klasörleri salt okunurdur.",
   "tr.s3": "Ok tuşlarıyla Install or update'i seçip Enter'a basın. Hangi Discord'a uygulanacağını sorduğunda kullandığınızı seçin.",
   "tr.s3win": "Komut, uygulamadan önce Discord'u kapatır.",
   "tr.s3linux": "Parolanızı isteyebilir, çünkü Discord genelde yalnızca yöneticinin yazabildiği bir yerde durur.",
