@@ -861,14 +861,6 @@
     els.forEach(el => io.observe(el));
   };
 
-  /* ── marquees (the river, the footer band) stand still while off screen ── */
-  const marquees = () => {
-    const els = $$(".river, .band");
-    if (!els.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-still", !e.isIntersecting)));
-    els.forEach(el => io.observe(el));
-  };
-
   /* ── platform chooser: a small window with Discord and Telegram ── */
   const picker = () => {
     const dlg = $("#pick");
@@ -992,7 +984,6 @@
   cats();
   copies();
   reveal();
-  marquees();
   hoverFill();
   picker();
   tabsets();

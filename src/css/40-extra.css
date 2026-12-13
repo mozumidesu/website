@@ -2,16 +2,15 @@
 .touch-note { display: none; margin-top: 14px; font-size: 14px; color: var(--ink-3); }
 @media (hover: none) and (pointer: coarse) { .touch-note { display: block; } }
 
-/* 404: the cat on the number, lost words drifting behind, the dunes under all of it */
+/* 404: the cat on the number, lost words standing behind, the dunes under all of it */
 .lost { position: relative; z-index: 2; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: calc(var(--nav-h) + 56px) var(--pad) 56px; overflow: hidden; pointer-events: none; }
 .lost :is(a, button, h1, p) { pointer-events: auto; }
 /* the 404 is always night: the sun and the moon are only scenery there */
 body[data-page="lost"] .orb { pointer-events: none; }
 .river { position: absolute; inset: calc(var(--nav-h) + 60px) 0 auto; z-index: 0; display: grid; gap: clamp(14px, 2vw, 26px); overflow: hidden; pointer-events: none; }
-.river p { display: flex; width: max-content; gap: .9em; white-space: nowrap; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 50px); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line-strong); opacity: .7; animation: drift 90s linear infinite; }
-.river p:nth-child(2) { animation-direction: reverse; animation-duration: 110s; margin-inline-start: -30vw; }
-.river.is-still p { animation-play-state: paused; }
-@keyframes drift { to { transform: translateX(-50%); } }
+.river p { display: flex; width: max-content; gap: .9em; white-space: nowrap; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 50px); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line-strong); opacity: .7; }
+/* the rows stand still, the numbers half a step behind the words, long enough for a 4K screen */
+.river p:nth-child(2) { margin-inline-start: -2em; }
 @media (max-width: 900px) { .river { inset-block-start: calc(var(--nav-h) + 30px); } }
 .lost__box { position: relative; z-index: 1; width: min(680px, 100%); }
 .lost__stage { position: relative; }
