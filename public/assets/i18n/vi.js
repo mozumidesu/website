@@ -177,7 +177,7 @@ ZL.i18n.add("vi", {
   "home.f1t": "Tôi làm gì",
   "home.f1d": "Tôi làm AI Translate: từ ý tưởng và giao diện đến trình cài đặt và các phiên bản mới",
   "home.f2t": "Mỗi ngày",
-  "home.f2d": "Linux, đã ba bốn năm nay",
+  "home.f2d": "Linux và terminal",
   "home.f3t": "Đang học",
   "home.f3d": "Tiếng Nhật và DevOps",
   "foot.title": "Phản hồi",

@@ -177,7 +177,7 @@ ZL.i18n.add("ko", {
   "home.f1t": "하는 일",
   "home.f1d": "AI Translate를 만듭니다. 아이디어와 화면부터 설치 프로그램과 새 버전 출시까지",
   "home.f2t": "매일",
-  "home.f2d": "Linux, 벌써 3~4년째",
+  "home.f2d": "Linux와 터미널",
   "home.f3t": "지금 배우는 것",
   "home.f3d": "일본어와 DevOps",
   "foot.title": "피드백",

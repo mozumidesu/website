@@ -177,7 +177,7 @@ ZL.i18n.add("ja", {
   "home.f1t": "やっていること",
   "home.f1d": "AI Translate を作っています。アイデアと画面からインストーラー、新しいバージョンの公開まで",
   "home.f2t": "毎日",
-  "home.f2d": "Linux、もう3〜4年",
+  "home.f2d": "Linux とターミナル",
   "home.f3t": "いま学んでいること",
   "home.f3d": "日本語と DevOps",
   "foot.title": "ご意見",

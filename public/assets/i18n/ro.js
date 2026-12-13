@@ -177,7 +177,7 @@ ZL.i18n.add("ro", {
   "home.f1t": "Ce fac",
   "home.f1d": "Fac AI Translate: de la idee și interfață până la programul de instalare și versiunile noi",
   "home.f2t": "În fiecare zi",
-  "home.f2d": "Linux, de trei-patru ani",
+  "home.f2d": "Linux și terminalul",
   "home.f3t": "Învăț acum",
   "home.f3d": "Japoneză și DevOps",
   "foot.title": "Feedback",

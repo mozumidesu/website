@@ -177,7 +177,7 @@ ZL.i18n.add("zh", {
   "home.f1t": "我在做什么",
   "home.f1d": "我在做 AI Translate：从想法和界面，到安装程序和新版本发布",
   "home.f2t": "每天",
-  "home.f2d": "Linux，已经三四年了",
+  "home.f2d": "Linux 和终端",
   "home.f3t": "正在学",
   "home.f3d": "日语和 DevOps",
   "foot.title": "反馈",

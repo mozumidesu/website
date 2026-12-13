@@ -177,7 +177,7 @@ ZL.i18n.add("id", {
   "home.f1t": "Yang saya kerjakan",
   "home.f1d": "Saya membuat AI Translate: dari ide dan antarmuka sampai penginstal dan rilis versi baru",
   "home.f2t": "Setiap hari",
-  "home.f2d": "Linux, sudah tiga atau empat tahun",
+  "home.f2d": "Linux dan terminal",
   "home.f3t": "Sedang saya pelajari",
   "home.f3d": "Bahasa Jepang dan DevOps",
   "foot.title": "Masukan",

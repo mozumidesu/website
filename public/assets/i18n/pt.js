@@ -177,7 +177,7 @@ ZL.i18n.add("pt", {
   "home.f1t": "O que eu faço",
   "home.f1d": "Faço o AI Translate: da ideia e da interface ao instalador e às novas versões",
   "home.f2t": "Todo dia",
-  "home.f2d": "Linux, já faz três ou quatro anos",
+  "home.f2d": "Linux e o terminal",
   "home.f3t": "Estudando agora",
   "home.f3d": "Japonês e DevOps",
   "foot.title": "Comentários",

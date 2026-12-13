@@ -177,7 +177,7 @@ ZL.i18n.add("tr", {
   "home.f1t": "Ne yapıyorum",
   "home.f1d": "AI Translate'i yapıyorum: fikirden ve arayüzden kurulum aracına ve yeni sürümlere kadar",
   "home.f2t": "Her gün",
-  "home.f2d": "Linux, üç dört yıldır",
+  "home.f2d": "Linux ve terminal",
   "home.f3t": "Şu an öğrendiklerim",
   "home.f3d": "Japonca ve DevOps",
   "foot.title": "Geri bildirim",
