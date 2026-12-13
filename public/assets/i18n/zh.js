@@ -162,7 +162,7 @@ ZL.i18n.add("zh", {
 
   "lost.title": "页面不存在",
   "lost.home": "主页",
-  "lost.h1": "这个页面走丢了",
+  "lost.h1": "没有找到这个页面",
   "lost.text": "猫咪找遍了所有地方，这里什么也没有。",
 
   "home.dmGroup": "朋友用的语言",

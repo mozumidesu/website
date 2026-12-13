@@ -162,7 +162,7 @@ ZL.i18n.add("id", {
 
   "lost.title": "Halaman tidak ditemukan",
   "lost.home": "Halaman utama",
-  "lost.h1": "Halaman ini tersesat",
+  "lost.h1": "Halaman ini tidak ditemukan",
   "lost.text": "Si kucing sudah mencari ke mana-mana dan tidak menemukan apa pun di sini.",
 
   "home.dmGroup": "Bahasa yang dipakai teman Anda",

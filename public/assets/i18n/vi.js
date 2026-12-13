@@ -162,7 +162,7 @@ ZL.i18n.add("vi", {
 
   "lost.title": "Không tìm thấy trang",
   "lost.home": "Trang chủ",
-  "lost.h1": "Trang này bị lạc mất rồi",
+  "lost.h1": "Không tìm thấy trang này",
   "lost.text": "Chú mèo đã tìm khắp nơi nhưng ở đây chẳng có gì.",
 
   "home.dmGroup": "Ngôn ngữ bạn của bạn dùng",

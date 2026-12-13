@@ -162,7 +162,7 @@ ZL.i18n.add("tr", {
 
   "lost.title": "Sayfa bulunamadı",
   "lost.home": "Ana sayfa",
-  "lost.h1": "Bu sayfa kayboldu",
+  "lost.h1": "Bu sayfa bulunamadı",
   "lost.text": "Kedi her yere baktı ama burada hiçbir şey bulamadı.",
 
   "home.dmGroup": "Arkadaşınızın yazdığı dil",

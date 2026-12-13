@@ -162,7 +162,7 @@ ZL.i18n.add("ro", {
 
   "lost.title": "Pagina nu a fost găsită",
   "lost.home": "Pagina principală",
-  "lost.h1": "Pagina asta s-a pierdut",
+  "lost.h1": "Pagina asta n-a fost găsită",
   "lost.text": "Pisica a căutat peste tot și n-a găsit nimic aici.",
 
   "home.dmGroup": "Limba în care scrie prietenul tău",

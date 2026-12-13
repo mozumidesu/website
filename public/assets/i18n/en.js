@@ -162,7 +162,7 @@ ZL.i18n.add("en", {
 
   "lost.title": "Page not found",
   "lost.home": "Home page",
-  "lost.h1": "This page got lost",
+  "lost.h1": "This page couldn't be found",
   "lost.text": "The cat looked everywhere and found nothing here.",
 
   "home.dmGroup": "The language your friend writes in",

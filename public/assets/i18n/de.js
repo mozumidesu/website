@@ -162,7 +162,7 @@ ZL.i18n.add("de", {
 
   "lost.title": "Seite nicht gefunden",
   "lost.home": "Startseite",
-  "lost.h1": "Diese Seite hat sich verlaufen",
+  "lost.h1": "Diese Seite wurde nicht gefunden",
   "lost.text": "Die Katze hat überall gesucht und hier nichts gefunden.",
 
   "home.dmGroup": "In welcher Sprache dein Freund schreibt",

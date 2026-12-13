@@ -162,7 +162,7 @@ ZL.i18n.add("fr", {
 
   "lost.title": "Page introuvable",
   "lost.home": "Page d'accueil",
-  "lost.h1": "Cette page s'est perdue",
+  "lost.h1": "Cette page est introuvable",
   "lost.text": "Le chat a cherché partout et n'a rien trouvé ici.",
 
   "home.dmGroup": "La langue dans laquelle écrit votre ami",
