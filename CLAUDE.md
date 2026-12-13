@@ -118,7 +118,10 @@ on the first publish.
 `www.zolatau.com` and `zolatau.com/translate/` redirect to the right addresses.
 `/builds/` on both domains redirects to `builds.zolatau.com`, a separate Worker
 that hands out the plugin's builds — this site has no control over it and
-cannot break it.
+cannot break it. A browser opening a missing address there is shown this site's
+404 page, which that Worker fetches from `zolatau.com/404` with its paths from
+the root pointed at zolatau.com: moving `404.html`'s styles, fonts or script
+moves them for that page too.
 
 translate.zolatau.com/privacy is served from `public/translate/privacy/` by
 `worker.js`, and zolatau.com/privacy redirects there; both are why `/privacy`
