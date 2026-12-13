@@ -171,5 +171,4 @@ privacy page stand in the same world, with the same bar and footer. Their
 panels (feature tiles, step cards, the comparison, the providers table, the
 cards under "Good to know", command boxes) are frosted glass like the tiles on
 the home page, in both themes, so the stars never show through text. The hero
-of a platform page shows the same demo as the home page, with its kanji drawn in
-a quiet outline behind it.
+of a platform page shows the same demo as the home page.
