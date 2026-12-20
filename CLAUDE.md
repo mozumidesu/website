@@ -12,8 +12,8 @@ online again within a minute or two.
 
 ## Branches and sessions
 
-Work goes on `claude/website`. `main` is what Cloudflare serves, so it moves
-only on the owner's word, by bringing `claude/website` into it. A session sends
+Work goes on `develop`. `main` is what Cloudflare serves, so it moves
+only on the owner's word, by bringing `develop` into it. A session sends
 its whole history with every request, which is what spends the usage limits, so
 a new task gets a new session, handed over in English: the branch, the files,
 and what done looks like.
